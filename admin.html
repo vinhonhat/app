@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Quản trị cửa hàng v1.2.0</title>
+<title>Quản trị cửa hàng v1.3.0</title>
 <style>
 :root {
     color-scheme: dark;
@@ -52,6 +52,8 @@ textarea { min-height: 220px; font: 12.5px/1.5 ui-monospace, Consolas, monospace
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; cursor: pointer; }
 .row > span:first-child { color: var(--ink); font-size: .95rem; }
+
+input[type=range] { width: 100%; accent-color: var(--orange); }
 
 /* Công tắc */
 .sw { position: relative; display: inline-block; width: 44px; height: 24px; flex: none; cursor: pointer; }
@@ -116,7 +118,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 
 <div class="top">
     <div class="top-in">
-        <h1>⚙️ Quản trị <b>cửa hàng</b> <small style="color:var(--muted);font-weight:400">v1.2.0</small></h1>
+        <h1>⚙️ Quản trị <b>cửa hàng</b> <small style="color:var(--muted);font-weight:400">v1.3.0</small></h1>
         <span class="dirty" id="dirty" hidden>Bản nháp chưa xuất bản</span>
         <span class="spacer"></span>
         <button class="btn" id="btn-pv">👁 Xem trước</button>
@@ -125,8 +127,10 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
     </div>
     <div class="tabs" id="tabs">
         <button class="tab on" data-tab="general">Thương hiệu & hiển thị</button>
+        <button class="tab" data-tab="size">Kích thước & nút tải</button>
         <button class="tab" data-tab="apps">Ứng dụng</button>
         <button class="tab" data-tab="contact">Ủng hộ & Liên hệ</button>
+        <button class="tab" data-tab="footer">Chân trang</button>
         <button class="tab" data-tab="publish">Xuất bản</button>
     </div>
 </div>
@@ -134,6 +138,8 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 <div class="wrap">
     <div class="editor">
         <div id="tab-general" class="pane"></div>
+        <div id="tab-size" class="pane" hidden></div>
+        <div id="tab-footer" class="pane" hidden></div>
 
         <div id="tab-apps" class="pane" hidden>
             <div class="card">
@@ -204,7 +210,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 
 <script>
 (function () {
-    var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' } };   /* khung rỗng, dữ liệu thật nằm ở config.json */
+    var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, detailScale: 100, footerScale: 100 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };   /* khung rỗng, dữ liệu thật nằm ở config.json */
     var DRAFT_KEY = 'qv-admin-draft', GH_KEY = 'qv-admin-gh';
     var CAT_ICON_OPTS = [['youtube', 'YouTube'], ['phim', 'Phim'], ['tv', 'Truyền hình'], ['dieukhien', 'Giọng nói'], ['camera', 'Camera'], ['khac', 'Khác']];
 
@@ -269,6 +275,46 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 
     /* ---------- Form tĩnh (thương hiệu, hiển thị, liên hệ) ---------- */
     var SCHEMA = {
+        size: [
+            ['Kích thước & khoảng cách', [
+                ['ui.logoScale', 'Cỡ logo', 'range', [60, 200, '%']],
+                ['ui.nameScale', 'Cỡ tên cửa hàng', 'range', [60, 200, '%']],
+                ['ui.headlineScale', 'Cỡ tiêu đề giữa', 'range', [50, 150, '%']],
+                ['ui.headerGap', 'Khoảng cách dưới phần đầu', 'range', [0, 120, 'px']],
+                ['ui.categoryScale', 'Cỡ tên mục và biểu tượng mục', 'range', [50, 150, '%']],
+                ['ui.appTitleScale', 'Cỡ tên ứng dụng', 'range', [60, 160, '%']],
+                ['ui.iconScale', 'Cỡ icon ứng dụng', 'range', [60, 150, '%']],
+                ['ui.detailScale', 'Cỡ phiên bản và nút tải', 'range', [60, 160, '%']],
+                ['ui.footerScale', 'Cỡ chữ chân trang', 'range', [70, 150, '%']]
+            ], 'cols'],
+            ['Nút tải', [
+                ['download.icon', 'Biểu tượng', 'select', [['tray', 'Mũi tên xuống khay'], ['cloud', 'Đám mây'], ['circle', 'Mũi tên trong vòng tròn'], ['arrow', 'Mũi tên']]],
+                ['download.text', 'Chữ trên nút', 'text']
+            ], 'cols']
+        ],
+        footer: [
+            ['Chân trang', [
+                ['footer.enabled', 'Hiện chân trang liên hệ', 'bool'],
+                ['footer.headerButton', 'Vẫn giữ nút "Liên hệ" ở phần đầu', 'bool'],
+                ['footer.text', 'Dòng giới thiệu (trống = dùng mô tả ngắn)', 'text'],
+                ['footer.copyright', 'Dòng bản quyền (trống = tự tạo)', 'text']
+            ], 'cols'],
+            ['Liên kết chữ', [
+                ['footer.link1.label', 'Liên kết 1: chữ hiển thị', 'text'],
+                ['footer.link1.url', 'Liên kết 1: địa chỉ', 'text'],
+                ['footer.link2.label', 'Liên kết 2: chữ hiển thị', 'text'],
+                ['footer.link2.url', 'Liên kết 2: địa chỉ', 'text'],
+                ['footer.link3.label', 'Liên kết 3: chữ hiển thị', 'text'],
+                ['footer.link3.url', 'Liên kết 3: địa chỉ', 'text'],
+                ['footer.link4.label', 'Liên kết 4: chữ hiển thị', 'text'],
+                ['footer.link4.url', 'Liên kết 4: địa chỉ', 'text']
+            ], 'cols'],
+            ['Biểu tượng mạng xã hội (trống = ẩn)', [
+                ['footer.social.facebook', 'Facebook (trống = lấy ở mục Liên hệ)', 'text'],
+                ['footer.social.messenger', 'Messenger (vd m.me/ten-trang)', 'text'],
+                ['footer.social.tiktok', 'TikTok (vd tiktok.com/@ten)', 'text']
+            ], 'cols']
+        ],
         general: [
             ['Thương hiệu', [
                 ['site.title', 'Tiêu đề tab trình duyệt', 'text'],
@@ -320,6 +366,8 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
         var path = f[0], label = f[1], type = f[2], v = getPath(path);
         var p = 'data-path="' + path + '"';
         if (type === 'bool') return '<label class="row"><span>' + label + '</span><span class="sw"><input type="checkbox" ' + p + (v ? ' checked' : '') + '><i></i></span></label>';
+        if (type === 'range') return '<label class="fld"><span>' + label + ': <b>' + esc(v) + f[3][2] + '</b></span><input type="range" min="' + f[3][0] + '" max="' + f[3][1] + '" data-unit="' + f[3][2] + '" ' + p + ' value="' + esc(v) + '"></label>';
+        if (type === 'select') return '<label class="fld"><span>' + label + '</span><select ' + p + '>' + f[3].map(function (o) { return '<option value="' + o[0] + '"' + (v === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
         if (type === 'number') return '<label class="fld"><span>' + label + '</span><input type="number" min="0" ' + p + ' value="' + esc(v) + '"></label>';
         if (type === 'image') return '<div class="fld"><span>' + label + '</span><div class="imgrow"><img class="thumb" ' + (v ? 'src="' + esc(v) + '"' : 'hidden') + ' alt=""><input type="text" ' + p + ' value="' + esc(v && v.indexOf('data:') === 0 ? '' : v) + '" placeholder="' + (v && v.indexOf('data:') === 0 ? '(đang dùng ảnh tải lên)' : 'icons/logo.png hoặc https://…') + '"><button class="btn sm" data-act="upload" data-path="' + path + '" data-size="' + f[3] + '">Tải ảnh</button><button class="btn sm" data-act="clear-img" data-path="' + path + '">Xoá</button></div></div>';
         return '<label class="fld"><span>' + label + '</span><input type="text" ' + p + ' value="' + esc(v) + '"></label>';
@@ -415,7 +463,8 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
     document.addEventListener('input', function (ev) {
         var t = ev.target;
         if (t.dataset.path) {
-            var v = t.type === 'number' ? (Number(t.value) || 0) : t.value;
+            var v = t.type === 'number' || t.type === 'range' ? (Number(t.value) || 0) : t.value;
+            if (t.type === 'range') t.parentNode.querySelector('b').textContent = t.value + t.dataset.unit;
             setPath(t.dataset.path, v);
             var th = t.closest('.imgrow') && t.closest('.imgrow').querySelector('.thumb');
             if (th) { th.hidden = !t.value; th.src = t.value; }

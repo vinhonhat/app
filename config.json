@@ -11,7 +11,7 @@
   "features": {
     "showCount": false,
     "showHot": true,
-    "hotCount": 8,
+    "hotCount": 1,
     "showSupport": false,
     "showContact": true,
     "showFullscreen": false,
@@ -54,7 +54,7 @@
         {
           "id": "getout-apk",
           "name": "QVTV go",
-          "icon": "/img/qvtvgo.png",
+          "icon": "/img/QVTVgo.png",
           "url": "",
           "enabled": true,
           "versionCheck": {
@@ -66,6 +66,48 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-04T03:37:38.673Z"
+    "updatedAt": "2026-12-04T05:33:13.896Z"
+  },
+  "ui": {
+    "logoScale": 162,
+    "nameScale": 112,
+    "headlineScale": 70,
+    "headerGap": 30,
+    "categoryScale": 90,
+    "appTitleScale": 95,
+    "iconScale": 92,
+    "detailScale": 92,
+    "footerScale": 80
+  },
+  "footer": {
+    "enabled": true,
+    "headerButton": false,
+    "text": "",
+    "link1": {
+      "label": "",
+      "url": ""
+    },
+    "link2": {
+      "label": "",
+      "url": ""
+    },
+    "link3": {
+      "label": "",
+      "url": ""
+    },
+    "link4": {
+      "label": "",
+      "url": ""
+    },
+    "social": {
+      "facebook": "",
+      "messenger": "",
+      "tiktok": ""
+    },
+    "copyright": ""
+  },
+  "download": {
+    "icon": "cloud",
+    "text": "Tải về"
   }
 }
