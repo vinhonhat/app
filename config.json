@@ -1,0 +1,71 @@
+{
+  "site": {
+    "title": "QV Store",
+    "name": "QV App",
+    "nameAccent": "Store",
+    "tagline": "Kho ứng dụng cho điện thoại Android và Android TV",
+    "headline": "Kho ứng dụng miễn phí",
+    "headlineAccent": "cho Android TV",
+    "logo": "logo.svg"
+  },
+  "features": {
+    "showCount": false,
+    "showHot": true,
+    "hotCount": 8,
+    "showSupport": false,
+    "showContact": true,
+    "showFullscreen": false,
+    "showVersion": true,
+    "apiUrl": ""
+  },
+  "support": {
+    "title": "Ủng hộ QV App",
+    "text": "Quét mã bằng app ngân hàng. Cảm ơn bạn đã ủng hộ!",
+    "qr": "icons/qr-ungho.png"
+  },
+  "contact": {
+    "title": "Liên hệ hỗ trợ ",
+    "subtitle": "Quét mã bằng điện thoại để mở Zalo / Facebook",
+    "items": {
+      "phone": {
+        "enabled": false,
+        "value": "",
+        "qr": ""
+      },
+      "zalo": {
+        "enabled": false,
+        "value": "",
+        "qr": "img/qr-zalo.png"
+      },
+      "facebook": {
+        "enabled": true,
+        "value": "fb.com/tqv2022",
+        "qr": "img/qr-fb.png"
+      }
+    }
+  },
+  "categories": [
+    {
+      "id": "tv",
+      "name": "Truyền Hình",
+      "icon": "tv",
+      "enabled": true,
+      "apps": [
+        {
+          "id": "getout-apk",
+          "name": "QVTV go",
+          "icon": "/img/QVTVgo.png",
+          "url": "",
+          "enabled": true,
+          "versionCheck": {
+            "enabled": true,
+            "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/version.json"
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "updatedAt": "2026-12-04T03:37:38.673Z"
+  }
+}

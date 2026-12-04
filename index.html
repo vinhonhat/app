@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đang tải…</title>
+<!-- index.html v1.2.0 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #0e0c10;
+    --surface: #1c1920;
+    --surface-hi: #2a2530;
+    --ink: #fff9f4;
+    --muted: #bdb3bb;
+    --orange: #ffad75;
+    --gutter: clamp(14px, 3.4vw, 64px);
+    --left: max(var(--gutter), env(safe-area-inset-left));
+    --right: max(var(--gutter), env(safe-area-inset-right));
+    --glass-alpha: .38;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(1200px 600px at 85% -10%, #4a2316 0%, transparent 60%), var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font: 16px/1.45 "Google Sans", "Segoe UI", Arial, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+:focus { outline: none; }
+* { -webkit-tap-highlight-color: transparent; }
+/* Capsule-following orange focus ring (box-shadow follows border-radius, outline does not on old TV WebViews) */
+.glass:focus, .app-tile:focus,
+.glass:hover, .app-tile:hover {
+    outline: none;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--orange), 0 0 18px 4px #ff8a3d66;
+}
+.glass:focus, .glass:hover { --glass-alpha: .6; transform: scale(1.06); }
+
+.panel .close:focus, .panel .close:hover { transform: none; box-shadow: inset 0 0 0 3px var(--orange), inset 0 1px 0 #ffffff5c; }
+.app-tile:focus, .app-tile:hover { background: var(--surface-hi); transform: scale(1.04); }
+
+/* ---------- Liquid Glass (controls only) ---------- */
+.glass {
+    position: relative; isolation: isolate;
+    border: 0; color: var(--ink); font: inherit; cursor: pointer;
+    border-radius: 999px;
+    background: rgba(34, 28, 38, .94);
+    box-shadow: inset 0 1px 0 #ffffff5c, inset 0 -1px 0 #ffffff1c, 0 8px 26px #0000008c;
+    transition: background-color .25s, transform .15s;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+        background: rgba(34, 28, 38, var(--glass-alpha));
+        -webkit-backdrop-filter: blur(24px) saturate(190%);
+        backdrop-filter: blur(24px) saturate(190%);
+    }
+    .glass::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+        background: radial-gradient(120% 100% at 50% -35%, #ffffff3d, transparent 55%),
+                    radial-gradient(90% 70% at 50% 140%, #ffffff17, transparent 60%);
+    }
+    .glass::after {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+        background: linear-gradient(155deg, #ffffff8c, #ffffff12 35%, #ffffff05 65%, #ffffff47);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+}
+.glass:hover { --glass-alpha: .5; }
+.glass:active { transform: scale(.96); }
+.scrolled .glass { --glass-alpha: .66; }   /* adaptive tint over content */
+
+/* ---------- Header ---------- */
+.toolbar {
+    position: sticky; top: 0; z-index: 5;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
+    padding: max(12px, env(safe-area-inset-top)) var(--right) 12px var(--left);
+    pointer-events: none;
+}
+.toolbar > * { pointer-events: auto; }
+/* Scrim behind the floating bar so the logo/title stay legible over scrolled content */
+.toolbar::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -28px; z-index: -1; pointer-events: none;
+    background: linear-gradient(#0e0c10 0%, #0e0c10f2 55%, #0e0c1000 100%);
+    opacity: 0; transition: opacity .25s;
+}
+.scrolled .toolbar::before { opacity: 1; }
+.brand {
+    display: flex; align-items: center; gap: 10px; justify-self: start;
+    font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.4rem); white-space: nowrap;
+    text-shadow: 0 2px 10px #000c;
+}
+.brand svg, .brand .logo-img { width: clamp(38px, 3.4vw, 50px); height: auto; flex: none; }
+.brand .logo-img { aspect-ratio: 1; object-fit: contain; border-radius: 22%; }
+.brand strong { color: var(--orange); }
+.brand-text { display: grid; line-height: 1.15; }
+.tagline { display: none; font-size: .72em; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.store-title {
+    margin: 0; text-align: center; white-space: nowrap;
+    font-weight: 700; font-size: clamp(.95rem, 1.7vw, 1.6rem); letter-spacing: .06em; text-transform: uppercase;
+    text-shadow: 0 2px 12px #000d;
+}
+.store-title span { color: var(--orange); }
+.actions { display: flex; gap: 10px; justify-self: end; align-items: center; }
+.action {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px clamp(16px, 1.6vw, 26px); font-weight: 700; font-size: clamp(.9rem, 1.1vw, 1.05rem);
+}
+.action svg { width: 20px; height: 20px; }
+.action-support { color: #ffd2b1; }
+.fullscreen { flex: none; width: 48px; height: 48px; display: grid; place-items: center; }
+
+/* ---------- Content (opaque) ---------- */
+.layout { padding: 8px var(--right) max(48px, env(safe-area-inset-bottom)) var(--left); }
+.category-section { margin-bottom: clamp(28px, 3.4vw, 52px); scroll-margin-top: 90px; }
+.category-title { margin: 0 0 16px; font-size: clamp(1.3rem, 2.1vw, 2rem); display: flex; align-items: center; gap: 12px; }
+.cat-ico { width: 1.7em; height: 1.7em; border-radius: 28%; display: grid; place-items: center; flex: none; box-shadow: inset 0 1px 0 #ffffff55, 0 4px 12px #0007; }
+.cat-ico svg { width: 62%; height: 62%; }
+.grid {
+    display: grid; gap: clamp(12px, 1.4vw, 24px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.app-tile {
+    min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+    column-gap: clamp(14px, 1.6vw, 28px); row-gap: 4px; text-align: left;
+    min-height: clamp(130px, 13vw, 210px);
+    padding: clamp(16px, 1.6vw, 28px);
+    border-radius: clamp(22px, 2vw, 32px);
+    background: var(--surface);
+    transition: background-color .2s, transform .2s, box-shadow .2s;
+    scroll-margin: 100px 0 40px;
+}
+.app-tile:hover { background: var(--surface-hi); }
+.app-tile > .app-icon { grid-row: 1 / span 4; }
+.app-tile > span { grid-column: 2; }
+.app-icon {
+    width: clamp(88px, 9vw, 160px); height: clamp(88px, 9vw, 160px); border-radius: 24%;
+    object-fit: contain; background: #151217; box-shadow: 0 10px 24px #0008;
+}
+.title-app { font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.6rem); line-height: 1.25; overflow-wrap: anywhere; }
+.app-ver { color: var(--orange); font-size: clamp(.82rem, 1vw, 1rem); font-weight: 700; }
+.download-count { color: var(--muted); font-size: clamp(.82rem, 1vw, 1rem); }
+.dl-hint { font-size: clamp(.82rem, 1vw, 1rem); font-weight: 700; color: var(--orange); opacity: .85; }
+
+/* ---------- Dialogs (floating glass panels) ---------- */
+dialog {
+    border: 0; padding: 0; background: transparent; color: var(--ink);
+    max-width: calc(100vw - 32px); width: 460px;
+}
+dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.panel { border-radius: 34px; padding: 22px 26px; width: 460px; max-width: 100%; display: grid; gap: 12px; max-height: 92vh; overflow: auto; text-align: center; --glass-alpha: .72; cursor: default; }
+.panel h2 { margin: 0; font-size: 1.3rem; }
+.panel p { margin: 0; color: var(--muted); font-size: .92rem; }
+.qr {
+    width: 260px; height: 260px; max-width: 70vw; max-height: 70vw; max-height: 45vh; max-width: 45vh; margin: 0 auto; border-radius: 22px;
+    background: #fff; padding: 12px; display: grid; place-items: center; color: #333; font-size: .85rem;
+}
+.qr img { width: 100%; height: 100%; object-fit: contain; }
+.contact-list { display: grid; gap: 10px; }
+.contact {
+    display: flex; align-items: center; gap: 14px; text-align: left;
+    padding: 12px 16px; border-radius: 20px; background: #ffffff12;
+}
+.contact { transition: transform .2s, background-color .2s; }
+.contact b { display: block; }
+.contact span { color: var(--muted); font-size: .88rem; }
+.brand-ico { width: 44px; height: 44px; flex: none; }
+.contact > div { flex: 1; min-width: 0; }
+.contact-qr { width: 96px; height: 96px; flex: none; border-radius: 10px; background: #fff; image-rendering: pixelated; }
+.close { padding: 12px; font-weight: 700; }
+
+.download-toast {
+    position: fixed; z-index: 6; left: 50%; transform: translateX(-50%);
+    bottom: max(20px, env(safe-area-inset-bottom));
+    padding: 13px 24px; font-weight: 600; max-width: calc(100% - 32px); --glass-alpha: .72; cursor: default;
+}
+
+@media (max-width: 1100px) {
+    .toolbar { grid-template-columns: auto minmax(0, 1fr); }
+    .store-title { display: none; }
+    .tagline { display: block; }
+    .brand { font-size: 1.45rem; gap: 12px; }
+    .brand svg, .brand .logo-img { width: 52px; }
+    .tagline { font-size: .6em; margin-top: 2px; }
+}
+@media (max-width: 1000px) and (min-width: 701px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+    .toolbar { grid-template-columns: minmax(0, 1fr); position: relative; }
+    .brand { justify-self: start; }
+    .actions { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; justify-content: center; }
+    .action { flex: 1; justify-content: center; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .app-tile { min-height: 0; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .glass { background: #262129 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .glass::before, .glass::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+    .app-tile:focus, .glass:focus, .glass:active { transform: none; }
+}
+@media (forced-colors: active) {
+    .glass, .app-tile { border: 1px solid ButtonText; }
+    :focus-visible { outline-color: Highlight; }
+}
+.site-foot { text-align: center; color: var(--muted); font-size: .8rem; opacity: .7; padding: 0 var(--right) max(28px, env(safe-area-inset-bottom)) var(--left); }
+.boot { color: var(--muted); padding: 24px 0; display: grid; gap: 14px; justify-items: start; }
+.boot p { margin: 0; }
+.boot .action { padding: 11px 26px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="toolbar" id="toolbar">
+    <div class="brand"><span id="brand-logo" style="display:contents"></span><span class="brand-text"><span id="brand-name"></span><small class="tagline" id="brand-tagline"></small></span></div>
+
+    <p class="store-title" id="store-title"></p>
+
+    <div class="actions" id="actions" hidden>
+        <button type="button" class="glass action action-support" id="btn-support" data-open="dlg-support" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+            Ủng hộ
+        </button>
+        <button type="button" class="glass action" id="btn-contact" data-open="dlg-contact" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Liên hệ
+        </button>
+        <button type="button" class="glass fullscreen" id="fullscreen" aria-label="Toàn màn hình" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        </button>
+    </div>
+
+</header>
+
+<main class="layout" id="catalog"></main>
+
+<footer class="site-foot" id="site-foot" hidden></footer>
+
+<dialog id="dlg-support" aria-labelledby="t-support">
+    <div class="panel glass">
+        <h2 id="t-support">Ủng hộ</h2>
+        <div class="qr" id="support-qr"></div>
+        <p id="support-text"></p>
+        <button type="button" class="glass close" data-close>Đóng</button>
+    </div>
+</dialog>
+
+<dialog id="dlg-contact" aria-labelledby="t-contact">
+    <div class="panel glass">
+        <h2 id="t-contact">Liên hệ</h2>
+        <p id="contact-sub"></p>
+        <div class="contact-list" id="contact-list"></div>
+        <button type="button" class="glass close" data-close>Đóng</button>
+    </div>
+</dialog>
+
+<div class="download-toast glass" role="status" id="download-toast" hidden></div>
+
+<script>
+(function () {
+    var APP_VERSION = '1.2.0';   /* phiên bản file index.html */
+    /* Khung rỗng: chỉ để code không lỗi. Toàn bộ nội dung đọc từ config.json */
+    var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' } };
+
+    var CAT_ICONS = {
+        'hot': ['linear-gradient(135deg,#ff9a2e,#f04800)', '<path d="M12 22c4 0 7-2.7 7-6.8 0-4.2-3.2-6.4-4.2-10.2-2.3 1.6-3.3 3.6-3.3 5.6-1.3-.8-2-2.2-2-3.6C7 9 5 11.6 5 15.2 5 19.3 8 22 12 22z" fill="#fff" stroke="none"/>'],
+        'youtube': ['#ff0033', '<rect x="2.5" y="5" width="19" height="14" rx="4" fill="#fff" stroke="none"/><path d="M10 9v6l5-3z" fill="#ff0033" stroke="none"/>'],
+        'phim': ['linear-gradient(135deg,#8b5cf6,#5b21b6)', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'],
+        'tv': ['linear-gradient(135deg,#22c3ee,#0369a1)', '<rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 3l4 4 4-4"/>'],
+        'dieukhien': ['linear-gradient(135deg,#34d399,#047857)', '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'],
+        'camera': ['linear-gradient(135deg,#f87171,#b91c1c)', '<path d="M3 7h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="3.5"/>'],
+        'khac': ['linear-gradient(135deg,#94a3b8,#475569)', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>']
+    };
+    var CONTACT_ICONS = {
+        phone: '<svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#34c759"/><path fill="#fff" d="M18.6 12.4c-.6-1.3-2-1.9-3.3-1.4l-2.8 1c-1.3.5-2.1 1.8-2 3.2.5 6.6 3.3 12.8 8 17.5s10.9 7.5 17.5 8c1.4.1 2.7-.7 3.2-2l1-2.8c.5-1.3-.1-2.7-1.4-3.3l-4.7-2.2c-1.1-.5-2.4-.2-3.2.7l-1.7 2c-3.6-1.7-6.6-4.7-8.3-8.3l2-1.7c.9-.8 1.2-2.1.7-3.2l-2.2-4.7z"/></svg>',
+        zalo: '<svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0068ff"/><path fill="#fff" d="M24 8C14.1 8 6 14.6 6 22.8c0 4.6 2.6 8.8 6.6 11.5L11 40.5l7.1-3.7c1.9.5 3.9.8 5.9.8 9.9 0 18-6.6 18-14.8S33.9 8 24 8z"/><text x="24" y="27.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10.5" fill="#0068ff">Zalo</text></svg>',
+        facebook: '<svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0866ff"/><path fill="#fff" d="M26.6 48V31h5.4l.9-6.6h-6.3v-4.2c0-1.9.5-3.2 3.3-3.2h3.3v-5.9c-.6-.1-2.6-.3-4.9-.3-4.8 0-8.1 2.9-8.1 8.4v5.2h-5.4V31h5.4v17z"/></svg>'
+    };
+    var CONTACT_LABELS = { phone: 'Điện thoại', zalo: 'Zalo', facebook: 'Facebook' };
+
+    var DEDUPE_TIME = 30 * 60 * 1000, REQUEST_TIMEOUT = 6000;
+    var fmt = new Intl.NumberFormat('vi-VN');
+    var store = {
+        get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    var visitorId = store.get('ximaotv-download-visitor');
+    if (!visitorId) { visitorId = uuid(); store.set('ximaotv-download-visitor', visitorId); }
+
+    var catalog = document.getElementById('catalog');
+    var toast = document.getElementById('download-toast');
+    var toastTimer;
+    var cfg, entries = [], byKey = {}, verCache = {};
+    var token = 0, previewMode = false, firstRender = true;
+
+    function $(id) { return document.getElementById(id); }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function isObj(o) { return o && typeof o === 'object' && !Array.isArray(o); }
+    function merge(base, over) {
+        var out = {}, k;
+        for (k in base) out[k] = isObj(base[k]) ? merge(base[k], isObj(over && over[k]) ? over[k] : {}) : base[k];
+        if (over) for (k in over) {
+            if (isObj(over[k]) && isObj(base[k])) continue;
+            out[k] = over[k];
+        }
+        return out;
+    }
+    function iconSrc(i) { i = i || ''; return /^(https?:|data:|\/|\.\/)|\/|\.(png|jpe?g|webp|svg|gif)$/i.test(i) ? i : 'icons/' + i + '.png'; }
+    function fileOf(u) { try { return decodeURIComponent(new URL(u, location.href).pathname.split('/').pop()); } catch (e) { return ''; } }
+    function keyOf(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+    function appKey(app) {
+        var f = app.url ? fileOf(app.url) : '';
+        return keyOf(f || app.id || app.name || 'app');
+    }
+    function showToast(msg) {
+        toast.textContent = msg; toast.hidden = false; clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+    }
+
+    /* ---------- Thương hiệu / nút / hộp thoại ---------- */
+    function applyBrand() {
+        var s = cfg.site;
+        document.title = s.title || s.name || 'Store';
+        var n = $('brand-name'); n.textContent = '';
+        n.append(document.createTextNode(s.name || ''));
+        if (s.nameAccent) { n.append(document.createTextNode(' ')); n.append(el('strong', '', s.nameAccent)); }
+        var tg = $('brand-tagline'); tg.textContent = s.tagline || ''; tg.style.visibility = s.tagline ? '' : 'hidden';
+        var st = $('store-title'); st.textContent = ''; st.hidden = !s.headline;
+        if (s.headline) {
+            st.append(document.createTextNode(s.headline));
+            if (s.headlineAccent) { st.append(document.createTextNode(' ')); st.append(el('span', '', s.headlineAccent)); }
+        }
+        var lg = $('brand-logo'); lg.textContent = '';
+        var fav = document.querySelector('link[rel="icon"]');
+        if (s.logo) {
+            var im = el('img', 'logo-img'); im.alt = ''; im.src = s.logo; lg.append(im);
+            if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.append(fav); }
+            fav.href = s.logo;
+        } else if (fav) fav.remove();
+    }
+    function applyFoot() {
+        var f = $('site-foot'), up = cfg.meta && cfg.meta.updatedAt, d = up ? new Date(up) : null;
+        var txt = (cfg.site.name || 'Store') + ' ' + (cfg.site.nameAccent || '') + ' · giao diện v' + APP_VERSION;
+        if (d && !isNaN(d)) txt += ' · dữ liệu cập nhật ' + d.toLocaleDateString('vi-VN');
+        f.textContent = txt; f.hidden = !cfg.features.showVersion;
+    }
+    function applyActions() {
+        var f = cfg.features;
+        var fsOk = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+        $('btn-support').hidden = !f.showSupport;
+        $('btn-contact').hidden = !f.showContact;
+        $('fullscreen').hidden = !(f.showFullscreen && fsOk);
+        $('actions').hidden = $('btn-support').hidden && $('btn-contact').hidden && $('fullscreen').hidden;
+    }
+    function applyDialogs() {
+        var sp = cfg.support;
+        $('t-support').textContent = sp.title || 'Ủng hộ';
+        $('support-text').textContent = sp.text || '';
+        var q = $('support-qr'); q.textContent = '';
+        if (sp.qr) {
+            var im = el('img'); im.alt = 'Mã QR ủng hộ'; im.src = sp.qr;
+            im.onerror = function () { im.replaceWith('Chưa có ảnh QR'); };
+            q.append(im);
+        } else q.hidden = true;
+        if (sp.qr) q.hidden = false;
+
+        $('t-contact').textContent = cfg.contact.title || 'Liên hệ';
+        $('contact-sub').textContent = cfg.contact.subtitle || '';
+        var list = $('contact-list'); list.textContent = '';
+        ['phone', 'zalo', 'facebook'].forEach(function (k) {
+            var it = cfg.contact.items && cfg.contact.items[k];
+            if (!it || !it.enabled) return;
+            var row = el('div', 'contact');
+            row.innerHTML = CONTACT_ICONS[k] + '<div><b>' + esc(CONTACT_LABELS[k]) + '</b><span>' + esc(it.value) + '</span></div>';
+            if (it.qr) {
+                var qi = el('img', 'contact-qr'); qi.alt = 'Mã QR ' + CONTACT_LABELS[k]; qi.src = it.qr;
+                qi.onerror = function () { qi.hidden = true; };
+                row.append(qi);
+            }
+            list.append(row);
+        });
+    }
+
+    /* ---------- Danh mục & ô ứng dụng ---------- */
+    function section(id, title, iconKey) {
+        var s = el('section', 'category-section'); s.id = id;
+        var h = el('h2', 'category-title'), ic = CAT_ICONS[iconKey] || CAT_ICONS.khac;
+        h.innerHTML = '<span class="cat-ico" style="background:' + ic[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ic[1] + '</svg></span>';
+        h.append(title);
+        s.append(h);
+        var g = el('div', 'grid'); s.append(g);
+        catalog.append(s);
+        return g;
+    }
+
+    function applyVer(t, info) {
+        if (info.version) { t.ver.textContent = 'Phiên bản ' + info.version; t.ver.hidden = false; }
+        if (info.notes) t.a.title = info.notes;
+        if (info.apk) {
+            t.url = new URL(info.apk, location.href).href;
+            t.file = fileOf(t.url) || t.file || 'app.apk';
+            t.a.href = t.url; t.a.setAttribute('download', t.file);
+        }
+    }
+
+    function makeTile(app) {
+        var staticUrl = app.url ? new URL(app.url, location.href).href : '';
+        var key = appKey(app);
+        var a = el('a', 'app-tile');
+        a.href = staticUrl || '#';
+        if (staticUrl) a.setAttribute('download', fileOf(staticUrl));
+        a.setAttribute('aria-label', 'Tải về ' + app.name);
+        var img = el('img', 'app-icon'); img.src = iconSrc(app.icon); img.alt = ''; img.loading = 'lazy';
+        var ver = el('span', 'app-ver'); ver.hidden = true;
+        var showCount = cfg.features.showCount && !!cfg.features.apiUrl;
+        var count = el('span', 'download-count', showCount ? 'Đang tải số lượt...' : '');
+        count.hidden = !showCount;
+        a.append(img, el('span', 'title-app', app.name), ver, count, el('span', 'dl-hint', '⬇ Bấm để tải'));
+        var t = { app: app, a: a, key: key, url: staticUrl, file: fileOf(staticUrl), name: app.name, ver: ver, count: count, n: 0 };
+        (byKey[key] = byKey[key] || []).push(t);
+        var vc = verCache[key];
+        if (vc && vc.src === jsonUrlOf(app)) applyVer(t, vc);
+        bind(t);
+        return t;
+    }
+
+    function setCount(t, n) {
+        t.n = n;
+        if (cfg.features.showCount && cfg.features.apiUrl) t.count.textContent = fmt.format(n) + ' lượt tải';
+    }
+
+    function bind(t) {
+        t.a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            if (!t.url) { showToast('Ứng dụng này chưa có liên kết tải'); return; }
+            var d = document.createElement('a'); d.href = t.url; d.download = t.file || '';
+            document.body.append(d); d.click(); d.remove();
+            showToast('Đang tải ' + t.name + '…');
+
+            var api = cfg.features.apiUrl;
+            if (!api) return;
+            var sk = 'ximaotv-download:' + t.key;
+            if (Date.now() - Number(store.get(sk) || 0) < DEDUPE_TIME) return;
+            fetchT(api + '/' + t.key, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId: visitorId }) })
+                .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+                .then(function (data) {
+                    var n = Number(data && data.count) || 0;
+                    (byKey[t.key] || []).forEach(function (x) { setCount(x, n); });
+                    store.set(sk, String(Date.now()));
+                }).catch(function () {});
+        });
+    }
+
+    /* ---------- Kiểm tra phiên bản từ repo (version.json) ---------- */
+    function jsonUrlOf(app) {
+        var v = app.versionCheck;
+        return v && v.enabled && v.jsonUrl ? v.jsonUrl : '';
+    }
+    function checkVersions(tk) {
+        cfg.categories.forEach(function (cat) {
+            if (cat.enabled === false) return;
+            (cat.apps || []).forEach(function (app) {
+                var src = jsonUrlOf(app);
+                if (app.enabled === false || !src) return;
+                var key = appKey(app);
+                if (verCache[key] && verCache[key].src === src) return;
+                var u = src + (src.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
+                fetchT(u, {}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+                    .then(function (d) {
+                        var info = { src: src, version: d.versionName || d.version || '', notes: d.notes || '', apk: d.apkUrl || '' };
+                        verCache[key] = info;
+                        if (tk !== token) return;
+                        (byKey[key] || []).forEach(function (t) { applyVer(t, info); });
+                    }).catch(function () {});
+            });
+        });
+    }
+
+    /* ---------- Lượt tải + mục "Hot" ---------- */
+    function loadCounts(tk) {
+        var api = cfg.features.apiUrl;
+        if (!api) return;
+        fetchT(api, {}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+            .then(function (data) {
+                if (tk !== token) return;
+                var counts = (data && data.counts) || {};
+                entries.forEach(function (e) { setCount(e, Number(counts[e.key]) || 0); });
+                if (!cfg.features.showHot) return;
+                var hot = entries.filter(function (e) { return e.n > 0; })
+                    .sort(function (a, b) { return b.n - a.n; })
+                    .slice(0, Number(cfg.features.hotCount) || 8);
+                if (!hot.length) return;
+                var grid = section('cat-hot', 'Ứng Dụng Hot', 'hot');
+                catalog.prepend(grid.parentNode);
+                hot.forEach(function (e) {
+                    var t = makeTile(e.app);
+                    setCount(t, e.n); grid.append(t.a);
+                });
+            })
+            .catch(function () {
+                if (tk !== token || !cfg.features.showCount) return;
+                entries.forEach(function (e) { e.count.textContent = 'Chưa có dữ liệu lượt tải'; });
+            });
+    }
+
+    /* ---------- Render toàn bộ từ cấu hình ---------- */
+    function normalize(c) {
+        var out = merge(BASE, isObj(c) ? c : {});
+        out.categories = Array.isArray(c && c.categories) ? c.categories : [];
+        return out;
+    }
+    function render(c) {
+        cfg = normalize(c);
+        token++;
+        entries = []; byKey = {};
+        catalog.textContent = '';
+        applyBrand(); applyActions(); applyDialogs(); applyFoot();
+        cfg.categories.forEach(function (cat, i) {
+            if (cat.enabled === false) return;
+            var apps = (cat.apps || []).filter(function (a) {
+                return a.enabled !== false && (a.url || jsonUrlOf(a));
+            });
+            if (!apps.length) return;
+            var grid = section('cat-' + (cat.id || i), cat.name || '', cat.icon);
+            apps.forEach(function (app) {
+                var t = makeTile(app); entries.push(t); grid.append(t.a);
+            });
+        });
+        loadCounts(token);
+        checkVersions(token);
+        if (firstRender) {
+            firstRender = false;
+            var first = catalog.querySelector('.app-tile');
+            if (first && !previewMode) first.focus({ preventScroll: true });
+        }
+    }
+
+    function fetchT(url, opts) {
+        if (typeof AbortController === 'undefined') return fetch(url, opts);
+        var c = new AbortController(), t = setTimeout(function () { c.abort(); }, REQUEST_TIMEOUT);
+        opts.signal = c.signal;
+        return fetch(url, opts).then(function (r) { clearTimeout(t); return r; },
+                                     function (e) { clearTimeout(t); throw e; });
+    }
+    function uuid() {
+        if (window.crypto && crypto.randomUUID) { try { return crypto.randomUUID(); } catch (e) {} }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+            var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+        });
+    }
+
+    /* D-pad / arrow navigation between tiles (TV remote) */
+    document.addEventListener('keydown', function (ev) {
+        var cur = ev.target.closest && ev.target.closest('.app-tile');
+        var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+        if (!cur || !dir || document.querySelector('dialog[open]')) return;
+        var o = cur.getBoundingClientRect(), best = null, bestScore = Infinity;
+        document.querySelectorAll('.app-tile').forEach(function (c) {
+            if (c === cur) return;
+            var r = c.getBoundingClientRect();
+            var dx = (r.left + r.right - o.left - o.right) / 2, dy = (r.top + r.bottom - o.top - o.bottom) / 2;
+            var p = dx * dir[0] + dy * dir[1], cross = Math.abs(dx * dir[1] + dy * dir[0]);
+            if (p <= 8 || (dir[0] && cross > o.height / 2)) return;
+            var s = p + cross * 2; if (s < bestScore) { best = c; bestScore = s; }
+        });
+        if (!best && dir[1] === -1) best = document.querySelector('.action:not([hidden])');
+        if (best) { ev.preventDefault(); best.focus(); best.scrollIntoView({ block: 'nearest' }); }
+    });
+
+    /* Dialogs */
+    document.querySelectorAll('[data-open]').forEach(function (b) {
+        b.addEventListener('click', function () { document.getElementById(b.dataset.open).showModal(); });
+    });
+    document.querySelectorAll('[data-close]').forEach(function (b) {
+        b.addEventListener('click', function () { b.closest('dialog').close(); });
+    });
+    document.querySelectorAll('dialog').forEach(function (d) {
+        d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+    });
+
+    /* Adaptive glass tint */
+    function onScroll() { document.body.classList.toggle('scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    /* Fullscreen */
+    var fs = $('fullscreen'), root = document.documentElement;
+    fs.addEventListener('click', function () {
+        (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(function () {});
+    });
+
+    /* Xem trước trực tiếp từ admin.html (iframe) */
+    window.addEventListener('message', function (ev) {
+        if (ev.source !== window.parent || !ev.data || ev.data.type !== 'qv-config') return;
+        previewMode = true;
+        render(ev.data.config);
+    });
+
+    /* Khởi động: chỉ đọc config.json (không có dữ liệu nhúng, không có bản dự phòng) */
+    function showError() {
+        catalog.textContent = '';
+        var box = el('div', 'boot');
+        box.append(el('p', '', location.protocol === 'file:'
+            ? 'Không đọc được config.json vì đang mở trực tiếp từ máy (file://). Hãy chạy trang qua web/host.'
+            : 'Không tải được config.json. Kiểm tra file có nằm cùng thư mục với index.html không.'));
+        var b = el('button', 'glass action', 'Thử lại'); b.type = 'button';
+        b.addEventListener('click', load);
+        box.append(b); catalog.append(box); b.focus();
+    }
+    function load() {
+        catalog.textContent = ''; catalog.append(el('p', 'boot', 'Đang tải…'));
+        fetchT('config.json?t=' + Date.now(), {})
+            .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+            .then(function (data) { if (!previewMode) render(data); })
+            .catch(function () { if (!previewMode) showError(); });
+    }
+    load();
+})();
+</script>
+</body>
+</html>
