@@ -3,9 +3,9 @@
     "title": "QV Store",
     "name": "QV App",
     "nameAccent": "Store",
-    "tagline": "Kho ứng dụng cho điện thoại Android và Android TV",
-    "headline": "Kho ứng dụng miễn phí",
-    "headlineAccent": "cho Android TV",
+    "tagline": "Kho ứng dụng cho Điện Thoại và TV Android",
+    "headline": "Kho ứng dụng ",
+    "headlineAccent": "cho Điện Thoại và TV Android",
     "logo": "logo.svg"
   },
   "features": {
@@ -53,7 +53,7 @@
       "apps": [
         {
           "id": "getout-apk",
-          "name": "QVTV go",
+          "name": "QVTV go Android",
           "icon": "/img/QVTVgo.png",
           "url": "",
           "enabled": true,
@@ -61,15 +61,26 @@
             "enabled": true,
             "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/version.json"
           }
+        },
+        {
+          "id": "appmx8lcryu41l",
+          "name": "QVTVgo Windows",
+          "icon": "/img/QVTVgo.png",
+          "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-Desktop-0.2.2.exe",
+          "enabled": true,
+          "versionCheck": {
+            "enabled": false,
+            "jsonUrl": ""
+          }
         }
       ]
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-04T05:33:13.896Z"
+    "updatedAt": "2026-12-04T06:31:01.100Z"
   },
   "ui": {
-    "logoScale": 162,
+    "logoScale": 200,
     "nameScale": 112,
     "headlineScale": 70,
     "headerGap": 30,
