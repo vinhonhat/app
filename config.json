@@ -54,7 +54,7 @@
         {
           "id": "getout-apk",
           "name": "QVTV go Android",
-          "icon": "/img/QVTVgo.png",
+          "icon": "/img/qvtvgo.png",
           "url": "",
           "enabled": true,
           "versionCheck": {
@@ -65,7 +65,7 @@
         {
           "id": "appmx8lcryu41l",
           "name": "QVTVgo Windows",
-          "icon": "/img/QVTVgo.png",
+          "icon": "/img/qvtvgo.png",
           "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-Desktop-0.2.2.exe",
           "enabled": true,
           "versionCheck": {
@@ -77,7 +77,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-04T06:31:01.100Z"
+    "updatedAt": "2026-12-04T06:33:00.092Z"
   },
   "ui": {
     "logoScale": 200,
