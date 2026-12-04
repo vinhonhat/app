@@ -54,7 +54,7 @@
         {
           "id": "getout-apk",
           "name": "QVTV go",
-          "icon": "/img/QVTVgo.png",
+          "icon": "/img/qvtvgo.png",
           "url": "",
           "enabled": true,
           "versionCheck": {
