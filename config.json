@@ -53,7 +53,7 @@
       "apps": [
         {
           "id": "getout-apk",
-          "name": "QVTV go Android",
+          "name": "QVTVgo Android",
           "icon": "/img/qvtvgo.png",
           "url": "",
           "enabled": true,
@@ -77,7 +77,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-04T06:33:00.092Z"
+    "updatedAt": "2026-12-04T06:33:32.676Z"
   },
   "ui": {
     "logoScale": 200,
