@@ -10,10 +10,10 @@
   },
   "features": {
     "showCount": false,
-    "showHot": true,
+    "showHot": false,
     "hotCount": 1,
     "showSupport": false,
-    "showContact": true,
+    "showContact": false,
     "showFullscreen": false,
     "showVersion": true,
     "apiUrl": ""
@@ -77,7 +77,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-05T02:17:56.848Z"
+    "updatedAt": "2026-12-05T02:24:10.543Z"
   },
   "ui": {
     "logoScale": 143,
@@ -95,7 +95,7 @@
     "colsMobile": 2
   },
   "footer": {
-    "enabled": true,
+    "enabled": false,
     "headerButton": false,
     "text": "",
     "link1": {
