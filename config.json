@@ -66,18 +66,18 @@
           "id": "appmx8lcryu41l",
           "name": "QVTVgo Windows",
           "icon": "/img/qvtvgo.png",
-          "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-Desktop-0.2.2.exe",
+          "url": "",
           "enabled": true,
           "versionCheck": {
-            "enabled": false,
-            "jsonUrl": ""
+            "enabled": true,
+            "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/desktop-version.json"
           }
         }
       ]
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-05T02:24:10.543Z"
+    "updatedAt": "2026-12-05T06:44:40.382Z"
   },
   "ui": {
     "logoScale": 143,
