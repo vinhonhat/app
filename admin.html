@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Quản trị cửa hàng v1.3.0</title>
+<title>Quản trị cửa hàng v1.4.1</title>
 <style>
 :root {
     color-scheme: dark;
@@ -101,7 +101,16 @@ input[type=range] { width: 100%; accent-color: var(--orange); }
 .preview .frame-box { height: calc(100% - 24px); }
 body.pv .preview { display: block; position: fixed; inset: 0; z-index: 30; background: #000c; padding: 14px; height: auto; top: 0; }
 body.pv .preview .frame-box { height: calc(100% - 52px); }
-.pv-close { display: none; }
+.preview .frame-box { position: relative; overflow: hidden; }
+.preview .frame-box iframe { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.pv-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pv-bar .btn.on { background: var(--orange); color: #2b1300; font-weight: 700; }
+.preview { flex-direction: column; }
+@media (min-width: 1150px) { .preview { display: flex; } }
+body.pv .preview { display: flex; align-self: stretch; justify-self: stretch; background: #060507; }
+body.pv #pv-big { display: none; }
+.preview .frame-box, body.pv .preview .frame-box { flex: 1; height: auto; min-height: 0; }
+.pv-close { display: none; align-self: flex-start; }
 body.pv .pv-close { display: inline-block; margin-bottom: 8px; }
 @media (min-width: 1150px) { #btn-pv { display: none; } }
 
@@ -118,7 +127,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 
 <div class="top">
     <div class="top-in">
-        <h1>⚙️ Quản trị <b>cửa hàng</b> <small style="color:var(--muted);font-weight:400">v1.3.0</small></h1>
+        <h1>⚙️ Quản trị <b>cửa hàng</b> <small style="color:var(--muted);font-weight:400">v1.4.1</small></h1>
         <span class="dirty" id="dirty" hidden>Bản nháp chưa xuất bản</span>
         <span class="spacer"></span>
         <button class="btn" id="btn-pv">👁 Xem trước</button>
@@ -201,7 +210,15 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 
     <aside class="preview" id="preview">
         <button class="btn pv-close" id="pv-close">✕ Đóng xem trước</button>
-        <p class="pv-label">Xem trước trực tiếp (chưa cần xuất bản)</p>
+        <p class="pv-label">Xem trước trực tiếp (chưa cần xuất bản) <span id="pv-size"></span></p>
+        <div class="pv-bar" id="pv-bar">
+            <button class="btn sm on" data-dev="1920x960">PC</button>
+            <button class="btn sm" data-dev="960x540">TV</button>
+            <button class="btn sm" data-dev="1180x820">Tablet ngang</button>
+            <button class="btn sm" data-dev="810x1080">Tablet dọc</button>
+            <button class="btn sm" data-dev="390x844">Điện thoại</button>
+            <button class="btn sm" id="pv-big">⛶ Phóng to</button>
+        </div>
         <div class="frame-box"><iframe id="frame" src="index.html" title="Xem trước"></iframe></div>
     </aside>
 </div>
@@ -210,7 +227,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 
 <script>
 (function () {
-    var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, detailScale: 100, footerScale: 100 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };   /* khung rỗng, dữ liệu thật nằm ở config.json */
+    var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };   /* khung rỗng, dữ liệu thật nằm ở config.json */
     var DRAFT_KEY = 'qv-admin-draft', GH_KEY = 'qv-admin-gh';
     var CAT_ICON_OPTS = [['youtube', 'YouTube'], ['phim', 'Phim'], ['tv', 'Truyền hình'], ['dieukhien', 'Giọng nói'], ['camera', 'Camera'], ['khac', 'Khác']];
 
@@ -264,6 +281,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
     }
     function pushPreview() {
         var f = $('frame');
+        if (!cfg) return;
         try { f.contentWindow.postMessage({ type: 'qv-config', config: cfg }, '*'); } catch (e) {}
     }
     function fillJson() { $('json-box').value = JSON.stringify(cfg, null, 2); }
@@ -276,6 +294,12 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
     /* ---------- Form tĩnh (thương hiệu, hiển thị, liên hệ) ---------- */
     var SCHEMA = {
         size: [
+            ['Lưới ứng dụng', [
+                ['ui.colsPc', 'Số app mỗi hàng: PC, TV, tablet ngang', 'range', [2, 8, '']],
+                ['ui.colsTablet', 'Số app mỗi hàng: tablet dọc', 'range', [2, 6, '']],
+                ['ui.colsMobile', 'Số app mỗi hàng: điện thoại dọc', 'range', [1, 3, '']],
+                ['ui.sideMargin', 'Lề hai bên trên PC, TV', 'range', [0, 20, '%']]
+            ], 'cols'],
             ['Kích thước & khoảng cách', [
                 ['ui.logoScale', 'Cỡ logo', 'range', [60, 200, '%']],
                 ['ui.nameScale', 'Cỡ tên cửa hàng', 'range', [60, 200, '%']],
@@ -577,6 +601,28 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
     $('open-all').addEventListener('click', function () { cfg.categories.forEach(function (c) { openCats[c.id] = true; }); renderApps(); });
     $('close-all').addEventListener('click', function () { openCats = {}; renderApps(); });
 
+    /* Xem trước theo thiết bị: iframe đúng kích thước thật rồi thu nhỏ cho vừa khung */
+    var dev = [1920, 960];
+    function fitPreview() {
+        var f = $('frame'), box = f.parentNode, w = box.clientWidth, h = box.clientHeight;
+        if (!w || !h) return;
+        var s = Math.min(1, w / dev[0], h / dev[1]);
+        f.style.width = dev[0] + 'px'; f.style.height = dev[1] + 'px';
+        f.style.transform = 'scale(' + s + ')';
+        f.style.left = Math.max(0, (w - dev[0] * s) / 2) + 'px';
+        $('pv-size').textContent = '· ' + dev[0] + '×' + dev[1] + ' (' + Math.round(s * 100) + '%)';
+    }
+    $('pv-bar').addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-dev]'); if (!b) return;
+        dev = b.dataset.dev.split('x').map(Number);
+        document.querySelectorAll('[data-dev]').forEach(function (x) { x.classList.toggle('on', x === b); });
+        fitPreview();
+    });
+    $('pv-big').addEventListener('click', function () { document.body.classList.add('pv'); fitPreview(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') document.body.classList.remove('pv'); });
+    if (window.ResizeObserver) new ResizeObserver(fitPreview).observe($('frame').parentNode);
+    window.addEventListener('resize', fitPreview); fitPreview();
+
     /* Xem trước trên màn hình hẹp */
     $('btn-pv').addEventListener('click', function () { document.body.classList.add('pv'); setTimeout(pushPreview, 50); });
     $('pv-close').addEventListener('click', function () { document.body.classList.remove('pv'); });
@@ -657,6 +703,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
         cfg = normalize(c);
         $('dirty').hidden = !isDraft;
         showTab('general');
+        pushPreview();
     }
     if (draft) { try { start(JSON.parse(draft), true); } catch (e) { draft = null; } }
     if (!draft) {

@@ -3,9 +3,9 @@
     "title": "QV Store",
     "name": "QV App",
     "nameAccent": "Store",
-    "tagline": "Kho ứng dụng cho Điện Thoại và TV Android",
+    "tagline": "Kho ứng dụng truyền hình",
     "headline": "Kho ứng dụng ",
-    "headlineAccent": "cho Điện Thoại và TV Android",
+    "headlineAccent": "truyền hình",
     "logo": "logo.svg"
   },
   "features": {
@@ -21,7 +21,7 @@
   "support": {
     "title": "Ủng hộ QV App",
     "text": "Quét mã bằng app ngân hàng. Cảm ơn bạn đã ủng hộ!",
-    "qr": "icons/qr-ungho.png"
+    "qr": ""
   },
   "contact": {
     "title": "Liên hệ hỗ trợ ",
@@ -35,12 +35,12 @@
       "zalo": {
         "enabled": false,
         "value": "",
-        "qr": "img/qr-zalo.png"
+        "qr": ""
       },
       "facebook": {
-        "enabled": true,
+        "enabled": false,
         "value": "fb.com/tqv2022",
-        "qr": "img/qr-fb.png"
+        "qr": ""
       }
     }
   },
@@ -77,18 +77,22 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-04T06:33:32.676Z"
+    "updatedAt": "2026-12-05T02:17:56.848Z"
   },
   "ui": {
-    "logoScale": 200,
-    "nameScale": 112,
-    "headlineScale": 70,
-    "headerGap": 30,
+    "logoScale": 143,
+    "nameScale": 110,
+    "headlineScale": 80,
+    "headerGap": 50,
     "categoryScale": 90,
     "appTitleScale": 95,
-    "iconScale": 92,
-    "detailScale": 92,
-    "footerScale": 80
+    "iconScale": 100,
+    "detailScale": 80,
+    "footerScale": 70,
+    "sideMargin": 10,
+    "colsPc": 5,
+    "colsTablet": 4,
+    "colsMobile": 2
   },
   "footer": {
     "enabled": true,
