@@ -569,7 +569,13 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
         if (act === 'vtest') {
             var u = a.versionCheck.jsonUrl; if (!u) { toast('Chưa nhập link version.json', true); return; }
             fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now()).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-                .then(function (d) { toast('✓ ' + (d.versionName || d.version || '(thiếu versionName)') + (d.apkUrl ? ' — có apkUrl' : ' — thiếu apkUrl')); })
+                .then(function (d) {
+                    var low = {}; Object.keys(d).forEach(function (k) { low[k.toLowerCase().replace(/[^a-z0-9]/g, '')] = d[k]; });
+                    var ver = d.versionName || d.version || low.ver || low.tag || '(thiếu version)';
+                    var re = /\.(apk|exe|msi|zip|7z|dmg|pkg|deb|aab|xapk)(\?|#|$)/i, link = '';
+                    Object.keys(d).forEach(function (k) { var v = d[k]; if (!link && typeof v === 'string' && (/^https?:\/\//i.test(v) || re.test(v)) && (/(url|link|apk|exe|download|file|href)/i.test(k) || re.test(v))) link = v; });
+                    toast('✓ ' + ver + (link ? ' — có link tải' : ' — chưa thấy link tải (cần trường url/apkUrl/... chứa link)'));
+                })
                 .catch(function (e) { toast('Không đọc được: ' + e.message, true); });
         }
     });
