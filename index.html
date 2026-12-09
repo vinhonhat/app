@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đang tải…</title>
-<!-- index.html v1.4.0 -->
+<!-- index.html v1.4.1 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
 :root {
@@ -285,7 +285,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 
 <script>
 (function () {
-    var APP_VERSION = '1.4.0';   /* phiên bản file index.html */
+    var APP_VERSION = '1.4.1';   /* phiên bản file index.html */
     /* Khung rỗng: chỉ để code không lỗi. Toàn bộ nội dung đọc từ config.json */
     var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };
 
@@ -551,6 +551,53 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
         });
     }
 
+    /* ---------- Đọc version.json linh hoạt: tên trường nào cũng nhận ---------- */
+    function normKey(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function pickField(d, names) {
+        if (!isObj(d)) return '';
+        var map = {};
+        Object.keys(d).forEach(function (k) { map[normKey(k)] = d[k]; });
+        for (var i = 0; i < names.length; i++) {
+            var v = map[normKey(names[i])];
+            if (typeof v === 'string' && v.trim()) return v.trim();
+            if (typeof v === 'number') return String(v);
+        }
+        return '';
+    }
+    function pickVersion(d) {
+        return pickField(d, ['versionName', 'version', 'ver', 'tag', 'tagName', 'name', 'versionCode']);
+    }
+    var URL_KEYS = ['apkUrl', 'url', 'downloadUrl', 'download', 'link', 'downloadLink', 'href', 'file', 'fileUrl', 'exeUrl', 'installer', 'installerUrl', 'path', 'src', 'source'];
+    var FILE_RE = /\.(apk|exe|msi|zip|7z|rar|dmg|pkg|deb|rpm|appimage|aab|ipa|xapk|apks)(\?|#|$)/i;
+    function looksUrl(v) { return typeof v === 'string' && /^(https?:\/\/|\/|\.\/)\S+$/i.test(v.trim()) || (typeof v === 'string' && FILE_RE.test(v.trim()) && !/\s/.test(v.trim())); }
+    function pickDownloadUrl(d) {
+        if (typeof d === 'string') return looksUrl(d) ? d.trim() : '';
+        if (!isObj(d)) return '';
+        /* 1) tên trường quen thuộc (không phân biệt hoa thường, bỏ _ và -) */
+        var v = pickField(d, URL_KEYS);
+        if (v && looksUrl(v)) return v;
+        /* 2) trường nào có chữ url/link/apk/download/file trong tên */
+        var keys = Object.keys(d), i, k, val;
+        for (i = 0; i < keys.length; i++) {
+            k = normKey(keys[i]); val = d[keys[i]];
+            if (/(url|link|apk|exe|download|file|href)/.test(k) && typeof val === 'string' && looksUrl(val)) return val.trim();
+        }
+        /* 3) giá trị nào trông giống file tải (đuôi .apk/.exe/...) */
+        for (i = 0; i < keys.length; i++) {
+            val = d[keys[i]];
+            if (typeof val === 'string' && FILE_RE.test(val.trim()) && !/\s/.test(val.trim())) return val.trim();
+        }
+        /* 4) object lồng nhau (vd "android": {...}, "assets": [...]) */
+        for (i = 0; i < keys.length; i++) {
+            val = d[keys[i]];
+            if (isObj(val)) { var r = pickDownloadUrl(val); if (r) return r; }
+            else if (Array.isArray(val)) {
+                for (var j = 0; j < val.length; j++) { var r2 = pickDownloadUrl(val[j]); if (r2) return r2; }
+            }
+        }
+        return '';
+    }
+
     /* ---------- Kiểm tra phiên bản từ repo (version.json) ---------- */
     function jsonUrlOf(app) {
         var v = app.versionCheck;
@@ -567,7 +614,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
                 var u = src + (src.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
                 fetchT(u, {}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
                     .then(function (d) {
-                        var info = { src: src, version: d.versionName || d.version || '', notes: d.notes || '', apk: d.apkUrl || '' };
+                        var info = { src: src, version: pickVersion(d), notes: pickField(d, ['notes', 'note', 'changelog', 'description']), apk: pickDownloadUrl(d) };
                         verCache[key] = info;
                         if (tk !== token) return;
                         (byKey[key] || []).forEach(function (t) { applyVer(t, info); });
