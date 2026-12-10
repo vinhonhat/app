@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Quản trị cửa hàng v1.4.1</title>
+<title>Quản trị cửa hàng v1.5.0</title>
 <style>
 :root {
     color-scheme: dark;
@@ -127,7 +127,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 
 <div class="top">
     <div class="top-in">
-        <h1>⚙️ Quản trị <b>cửa hàng</b> <small style="color:var(--muted);font-weight:400">v1.4.1</small></h1>
+        <h1>⚙️ Quản trị <b>cửa hàng</b> <small style="color:var(--muted);font-weight:400">v1.5.0</small></h1>
         <span class="dirty" id="dirty" hidden>Bản nháp chưa xuất bản</span>
         <span class="spacer"></span>
         <label class="btn" style="cursor:pointer" title="Mở file config.json có sẵn trên máy (hoặc kéo thả file vào trang)">📂 Mở file<input type="file" id="file-json-top" accept=".json,application/json" hidden></label>
@@ -257,7 +257,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
             if (cat.enabled === undefined) cat.enabled = true;
             cat.apps.forEach(function (a) {
                 a.id = a.id || uid('app'); if (a.enabled === undefined) a.enabled = true;
-                a.icon = a.icon || ''; a.url = a.url || '';
+                a.icon = a.icon || ''; a.url = a.url || ''; a.version = a.version || ''; a.notes = a.notes || '';
                 a.versionCheck = merge({ enabled: false, jsonUrl: '' }, a.versionCheck || {});
             });
             return cat;
@@ -421,6 +421,8 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
                 '<button class="ib" data-act="app-up" title="Lên">↑</button><button class="ib" data-act="app-down" title="Xuống">↓</button><button class="ib" data-act="app-del" title="Xoá">🗑</button></div>' +
               '<div class="line"><input type="text" data-f="icon" value="' + esc(a.icon && a.icon.indexOf('data:') === 0 ? '' : a.icon) + '" placeholder="' + (a.icon && a.icon.indexOf('data:') === 0 ? '(ảnh tải lên)' : 'Icon: tên file trong icons/ (vd app-ytb) hoặc link ảnh') + '"><button class="btn sm" data-act="app-icon">Tải ảnh</button></div>' +
               (!a.url && !(vc.enabled && vc.jsonUrl) ? '<div class="hint" style="color:var(--orange)">⚠ Chưa có link tải APK — ứng dụng này sẽ KHÔNG hiện trên trang chủ.</div>' : '') + '<div class="line"><input type="text" data-f="url" value="' + esc(a.url) + '" placeholder="Link tải APK (vd ytb.apk hoặc https://…/app.apk)"></div>' +
+              '<div class="line"><input type="text" data-f="version" value="' + esc(a.version) + '" placeholder="Phiên bản ghi tay (vd 1.2.0) — bị thay nếu bật kiểm tra từ repo" style="max-width:260px"></div>' +
+              '<div class="line"><input type="text" data-f="notes" value="' + esc(a.notes) + '" placeholder="Ghi chú / có gì mới (hiện nhỏ dưới tên app)"></div>' +
               '<div class="vc-box"><div class="line"><label class="sw"><input type="checkbox" data-f="versionCheck.enabled"' + (vc.enabled ? ' checked' : '') + '><i></i></label><span class="lbl">Kiểm tra phiên bản từ repo</span></div>' +
                 '<div class="line vc-url"' + (vc.enabled ? '' : ' hidden') + '><input type="text" data-f="versionCheck.jsonUrl" value="' + esc(vc.jsonUrl) + '" placeholder="https://raw.githubusercontent.com/user/repo/main/version.json"><button class="btn sm" data-act="vtest">Thử</button></div></div>' +
               '<div class="line"><span class="lbl">Thuộc mục:</span><select data-act-change="app-move">' + catOpts + '</select></div>' +
@@ -558,7 +560,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
             return;
         }
         if (act === 'app-add') {
-            c.apps.push({ id: uid('app'), name: 'Ứng dụng mới', icon: '', url: '', enabled: true, versionCheck: { enabled: false, jsonUrl: '' } });
+            c.apps.push({ id: uid('app'), name: 'Ứng dụng mới', icon: '', url: '', version: '', notes: '', enabled: true, versionCheck: { enabled: false, jsonUrl: '' } });
             openCats[c.id] = true; changed(); renderApps();
             var rows = $('apps-root').querySelectorAll('.cat')[ci].querySelectorAll('.app');
             var last = rows[rows.length - 1]; if (last) { last.scrollIntoView({ block: 'center' }); last.querySelector('[data-f=name]').select(); }

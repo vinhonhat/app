@@ -60,7 +60,9 @@
           "versionCheck": {
             "enabled": true,
             "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/version.json"
-          }
+          },
+          "version": "",
+          "notes": ""
         },
         {
           "id": "appmx8lcryu41l",
@@ -71,7 +73,9 @@
           "versionCheck": {
             "enabled": true,
             "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/desktop-version.json"
-          }
+          },
+          "version": "",
+          "notes": ""
         }
       ]
     },
@@ -90,26 +94,28 @@
           "versionCheck": {
             "enabled": false,
             "jsonUrl": ""
-          }
+          },
+          "version": "1.2.1",
+          "notes": "ứng dụng dành cho người dùng bàn phím tiếng nhật và tiếng Việt, khi A sẽ gõ tiếng Việt bình thường, あ Sẽ tự tắt bộ gõ"
         }
       ]
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-10T05:23:05.555Z"
+    "updatedAt": "2026-12-10T05:46:28.527Z"
   },
   "ui": {
-    "logoScale": 143,
-    "nameScale": 110,
+    "logoScale": 150,
+    "nameScale": 126,
     "headlineScale": 80,
     "headerGap": 50,
     "categoryScale": 90,
-    "appTitleScale": 95,
-    "iconScale": 100,
+    "appTitleScale": 91,
+    "iconScale": 90,
     "detailScale": 80,
     "footerScale": 70,
     "sideMargin": 10,
-    "colsPc": 5,
+    "colsPc": 4,
     "colsTablet": 4,
     "colsMobile": 2
   },

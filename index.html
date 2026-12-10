@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đang tải…</title>
-<!-- index.html v1.4.1 -->
+<!-- index.html v1.5.0 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
 :root {
@@ -285,7 +285,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 
 <script>
 (function () {
-    var APP_VERSION = '1.4.1';   /* phiên bản file index.html */
+    var APP_VERSION = '1.5.0';   /* phiên bản file index.html */
     /* Khung rỗng: chỉ để code không lỗi. Toàn bộ nội dung đọc từ config.json */
     var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };
 
@@ -517,8 +517,9 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
         a.append(img, el('span', 'title-app', app.name), ver, count, dlHint());
         var t = { app: app, a: a, key: key, url: staticUrl, file: fileOf(staticUrl), name: app.name, ver: ver, count: count, n: 0 };
         (byKey[key] = byKey[key] || []).push(t);
+        if (app.version || app.notes) applyVer(t, { version: app.version, notes: app.notes });   /* ghi tay */
         var vc = verCache[key];
-        if (vc && vc.src === jsonUrlOf(app)) applyVer(t, vc);
+        if (vc && vc.src === jsonUrlOf(app)) applyVer(t, vc);   /* version.json (nếu bật) ghi đè bản ghi tay */
         bind(t);
         return t;
     }
