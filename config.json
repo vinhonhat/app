@@ -74,10 +74,29 @@
           }
         }
       ]
+    },
+    {
+      "id": "catmxh4169u2af",
+      "name": "Ứng dụng Windows",
+      "icon": "khac",
+      "enabled": true,
+      "apps": [
+        {
+          "id": "appmxh41f7m6sa",
+          "name": "QVKey",
+          "icon": "/img/qvkey-icon-square-v4.png",
+          "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVKey64.exe",
+          "enabled": true,
+          "versionCheck": {
+            "enabled": false,
+            "jsonUrl": ""
+          }
+        }
+      ]
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-05T07:43:56.954Z"
+    "updatedAt": "2026-12-10T05:23:05.555Z"
   },
   "ui": {
     "logoScale": 143,

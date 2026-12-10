@@ -130,6 +130,8 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
         <h1>⚙️ Quản trị <b>cửa hàng</b> <small style="color:var(--muted);font-weight:400">v1.4.1</small></h1>
         <span class="dirty" id="dirty" hidden>Bản nháp chưa xuất bản</span>
         <span class="spacer"></span>
+        <label class="btn" style="cursor:pointer" title="Mở file config.json có sẵn trên máy (hoặc kéo thả file vào trang)">📂 Mở file<input type="file" id="file-json-top" accept=".json,application/json" hidden></label>
+        <button class="btn" id="btn-gh-top" title="Tải bản mới nhất từ GitHub">☁ Tải từ GitHub</button>
         <button class="btn" id="btn-pv">👁 Xem trước</button>
         <button class="btn" data-go="publish">⬇ Xuất config.json</button>
         <button class="btn pri" data-go="publish">🚀 Xuất bản</button>
@@ -201,7 +203,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
                 <div class="toolbar2">
                     <button class="btn" id="btn-apply">Áp dụng JSON ở trên</button>
                     <label class="btn" style="cursor:pointer">📂 Mở file JSON<input type="file" id="file-json" accept=".json,application/json" hidden></label>
-                    <button class="btn" id="btn-reload">↻ Tải lại từ config.json trên server</button>
+                    <button class="btn" id="btn-reload">↻ Tải lại từ GitHub / server</button>
                     <button class="btn bad" id="btn-reset">Làm trống toàn bộ</button>
                 </div>
             </div>
@@ -229,6 +231,8 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
 (function () {
     var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };   /* khung rỗng, dữ liệu thật nằm ở config.json */
     var DRAFT_KEY = 'qv-admin-draft', GH_KEY = 'qv-admin-gh';
+    /* >>> ĐIỀN SẴN repo ở đây để mở admin ở đâu (kể cả nhấp đúp file) cũng tự tải config mới nhất từ GitHub <<< */
+    var DEFAULT_GH = { repo: 'vinhonhat/app', branch: 'main', path: 'config.json' };
     var CAT_ICON_OPTS = [['youtube', 'YouTube'], ['phim', 'Phim'], ['tv', 'Truyền hình'], ['dieukhien', 'Giọng nói'], ['camera', 'Camera'], ['khac', 'Khác']];
 
     var cfg, openCats = {}, filterQ = '', toastT, pvT;
@@ -639,7 +643,7 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
     function setStatus(msg, kind) { var s = $('pub-status'); s.hidden = !msg; s.textContent = msg; s.className = 'status ' + (kind || ''); }
     function loadGH() {
         var g = {}; try { g = JSON.parse(lsGet(GH_KEY) || '{}'); } catch (e) {}
-        $('gh-repo').value = g.repo || ''; $('gh-branch').value = g.branch || 'main'; $('gh-path').value = g.path || 'config.json';
+        $('gh-repo').value = g.repo || DEFAULT_GH.repo || ''; $('gh-branch').value = g.branch || DEFAULT_GH.branch || 'main'; $('gh-path').value = g.path || DEFAULT_GH.path || 'config.json';
         $('gh-token').value = g.token || ''; $('gh-remember').checked = !!g.token;
     }
     function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
@@ -693,8 +697,8 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
         fr.readAsText(f); this.value = '';
     });
     $('btn-reload').addEventListener('click', function () {
-        if (!confirm('Bỏ bản nháp hiện tại và tải lại từ config.json trên server?')) return;
-        fetch('config.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        if (!confirm('Bỏ bản nháp hiện tại và tải lại bản mới nhất từ GitHub / config.json?')) return;
+        fetchLatest()
             .then(function (j) { lsDel(DRAFT_KEY); $('dirty').hidden = true; cfg = normalize(j); fillJson(); pushPreview(); toast('Đã tải lại từ server'); })
             .catch(function (e) { toast('Không tải được config.json: ' + e.message, true); });
     });
@@ -703,7 +707,38 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
         cfg = normalize({}); changed(); fillJson(); pushPreview(); toast('Đã làm trống cấu hình');
     });
 
+    /* ---------- Nhập file: nút trên đầu trang + kéo thả ---------- */
+    function openFile(f) {
+        if (!f) return;
+        var fr = new FileReader();
+        fr.onload = function () { try { applyImported(JSON.parse(fr.result), 'Đã mở ' + f.name); } catch (e) { toast('JSON lỗi: ' + e.message, true); } };
+        fr.readAsText(f);
+    }
+    $('file-json-top').addEventListener('change', function () { openFile(this.files[0]); this.value = ''; });
+    $('btn-gh-top').addEventListener('click', function () { $('btn-reload').click(); });
+    window.addEventListener('dragover', function (e) { e.preventDefault(); });
+    window.addEventListener('drop', function (e) {
+        e.preventDefault();
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) openFile(f);
+    });
+
     /* ---------- Khởi động ---------- */
+    /* Lấy config mới nhất: GitHub (nếu có repo) -> config.json cùng thư mục */
+    function fetchLatest() {
+        var g = {}; try { g = JSON.parse(lsGet(GH_KEY) || '{}'); } catch (e) {}
+        var repo = g.repo || DEFAULT_GH.repo, branch = g.branch || DEFAULT_GH.branch || 'main', path = g.path || DEFAULT_GH.path || 'config.json';
+        var local = function () { return fetch('config.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); };
+        if (!repo) return local();
+        var p = path.split('/').map(encodeURIComponent).join('/'), req;
+        if (g.token) /* có token: dùng API, luôn là bản mới nhất, không bị cache */
+            req = fetch('https://api.github.com/repos/' + repo + '/contents/' + p + '?ref=' + encodeURIComponent(branch),
+                { headers: { Authorization: 'Bearer ' + g.token, Accept: 'application/vnd.github.raw+json' } });
+        else
+            req = fetch('https://raw.githubusercontent.com/' + repo + '/' + encodeURIComponent(branch) + '/' + p + '?t=' + Date.now());
+        return req.then(function (r) { if (!r.ok) throw new Error('GitHub HTTP ' + r.status); return r.json(); })
+                  .catch(function (e) { toast('Không tải được từ GitHub (' + e.message + ') — thử config.json cùng thư mục', true); return local(); });
+    }
     var draft = lsGet(DRAFT_KEY);
     function start(c, isDraft) {
         cfg = normalize(c);
@@ -713,9 +748,8 @@ ol.steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: .88rem
     }
     if (draft) { try { start(JSON.parse(draft), true); } catch (e) { draft = null; } }
     if (!draft) {
-        fetch('config.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-            .then(function (j) { start(j, false); })
-            .catch(function () { start({}, false); toast('Không đọc được config.json — đang soạn từ trống. Hãy mở admin qua web hoặc dùng "Mở file JSON".', true); });
+        fetchLatest().then(function (j) { start(j, false); })
+            .catch(function () { start({}, false); toast('Không đọc được config — đang soạn từ trống. Điền repo GitHub ở tab Xuất bản hoặc dùng "Mở file JSON".', true); });
     }
 })();
 </script>
