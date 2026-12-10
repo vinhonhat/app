@@ -95,7 +95,7 @@
             "enabled": false,
             "jsonUrl": ""
           },
-          "version": "1.2.1",
+          "version": "1.2.4",
           "notes": "ứng dụng dành cho người dùng bàn phím tiếng nhật và tiếng Việt, khi A sẽ gõ tiếng Việt bình thường, あ Sẽ tự tắt bộ gõ"
         }
       ]
