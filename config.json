@@ -89,20 +89,20 @@
           "id": "appmxh41f7m6sa",
           "name": "QVKey",
           "icon": "/img/qvkey-icon-square-v4.png",
-          "url": "https://github.com/vinhonhat/app/releases/download/APP/QVKey64.1.2.4.rar",
+          "url": "https://github.com/vinhonhat/app/releases/download/APP/QVkey64.exe",
           "enabled": true,
           "versionCheck": {
             "enabled": false,
-            "jsonUrl": ""
+            "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/app/refs/heads/main/version.json"
           },
-          "version": "1.2.4",
+          "version": "1.2.6",
           "notes": "ứng dụng dành cho người dùng bàn phím tiếng nhật và tiếng Việt, khi A sẽ gõ tiếng Việt bình thường, あ Sẽ tự tắt bộ gõ"
         }
       ]
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-17T08:55:19.649Z"
+    "updatedAt": "2026-12-17T09:01:51.398Z"
   },
   "ui": {
     "logoScale": 150,
