@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đang tải…</title>
-<!-- index.html v1.5.0 -->
+<!-- index.html — lịch sử phiên bản (mỗi lần sửa phải tăng số)
+  1.5.0  Ô app hiển thị phiên bản/ghi chú nhập trong admin (ưu tiên hơn version.json); đọc version.json kiểu {"apps": {...}}, chọn link exe64/exe32 theo máy
+  1.4.1  Bản gốc -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap">
 <style>
 :root {
@@ -493,8 +495,9 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     }
 
     function applyVer(t, info) {
-        if (info.version) { t.ver.textContent = 'Phiên bản ' + info.version; t.ver.hidden = false; }
-        if (info.notes) t.a.title = info.notes;
+        var ver = t.app.version || info.version, notes = t.app.notes || info.notes;   /* ghi trong admin được ưu tiên hơn version.json */
+        if (ver) { t.ver.textContent = 'Phiên bản ' + ver; t.ver.hidden = false; }
+        if (notes) t.a.title = notes;
         if (info.apk) {
             t.url = new URL(info.apk, location.href).href;
             t.file = fileOf(t.url) || t.file || 'app.apk';
@@ -519,7 +522,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
         (byKey[key] = byKey[key] || []).push(t);
         if (app.version || app.notes) applyVer(t, { version: app.version, notes: app.notes });   /* ghi tay */
         var vc = verCache[key];
-        if (vc && vc.src === jsonUrlOf(app)) applyVer(t, vc);   /* version.json (nếu bật) ghi đè bản ghi tay */
+        if (vc && vc.src === jsonUrlOf(app)) applyVer(t, vc);   /* version.json chỉ bổ sung chỗ admin để trống */
         bind(t);
         return t;
     }
@@ -599,6 +602,23 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
         return '';
     }
 
+    /* ---------- version.json kiểu nhiều app: { "apps": { "TênApp": {...} } } ---------- */
+    function entryFor(d, app) {
+        if (!isObj(d) || !isObj(d.apps)) return d;             /* file phẳng cũ: đọc thẳng */
+        var keys = Object.keys(d.apps), i, k;
+        var want = normKey((app.versionCheck && app.versionCheck.key) || '');
+        if (want) { for (i = 0; i < keys.length; i++) if (normKey(keys[i]) === want) return d.apps[keys[i]]; return null; }
+        var nm = normKey(app.name || ''), id = normKey(app.id || '');
+        for (i = 0; i < keys.length; i++) { k = normKey(keys[i]); if (k === nm || k === id) return d.apps[keys[i]]; }
+        return null;                                            /* không khớp: để trống, không đoán bừa */
+    }
+    var BITS = /Windows/i.test(navigator.userAgent) && !/Win64|x64|WOW64|arm64/i.test(navigator.userAgent) ? 32 : 64;
+    function pickBuildUrl(e) {
+        var u64 = pickField(e, ['exe64', 'url64', 'urlX64', 'apk64']), u32 = pickField(e, ['exe32', 'url32', 'urlX86', 'apk32']);
+        if (u64 || u32) return (BITS === 32 ? u32 : u64) || '';   /* có link riêng theo kiểu máy: không lấy link của kiểu máy khác */
+        return pickDownloadUrl(e);
+    }
+
     /* ---------- Kiểm tra phiên bản từ repo (version.json) ---------- */
     function jsonUrlOf(app) {
         var v = app.versionCheck;
@@ -615,7 +635,9 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
                 var u = src + (src.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
                 fetchT(u, {}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
                     .then(function (d) {
-                        var info = { src: src, version: pickVersion(d), notes: pickField(d, ['notes', 'note', 'changelog', 'description']), apk: pickDownloadUrl(d) };
+                        var e = entryFor(d, app);
+                        if (!e) return;   /* file có "apps" nhưng không có mục cho app này: giữ nguyên bản ghi tay */
+                        var info = { src: src, version: pickVersion(e), notes: pickField(e, ['notes', 'note', 'changelog', 'description']), apk: pickBuildUrl(e) };
                         verCache[key] = info;
                         if (tk !== token) return;
                         (byKey[key] || []).forEach(function (t) { applyVer(t, info); });
