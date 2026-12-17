@@ -1,0 +1,18 @@
+{
+  "apps": {
+    "QVkey": {
+      "version": "1.2.6",
+      "notes": "Chi co ban 64-bit: bo trong exe32 la duoc.",
+      "force": false,
+      "exe64": "https://github.com/TENBAN/QVkey/releases/download/v1.2.6/QVkey64.exe",
+      "sha256_64": "chay MakeVersionJson.ps1 de dien ma nay"
+    },
+    "QVTVgo": {
+      "version": "0.5.5",
+      "notes": "QVTVgo Desktop 0.5.5: tu do cap nhat khi mo, them nguon m3u/json, giao dien gon hon.",
+      "force": false,
+      "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-Desktop-0.5.5.exe",
+      "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
+    }
+  }
+}
