@@ -3,9 +3,9 @@
     "title": "QV Store",
     "name": "QV App",
     "nameAccent": "Store",
-    "tagline": "Kho ứng dụng truyền hình",
+    "tagline": "Kho ứng dụng miễn phí",
     "headline": "Kho ứng dụng ",
-    "headlineAccent": "truyền hình",
+    "headlineAccent": "miễn phí",
     "logo": "logo.svg"
   },
   "features": {
@@ -102,7 +102,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-17T08:51:39.351Z"
+    "updatedAt": "2026-12-17T08:55:19.649Z"
   },
   "ui": {
     "logoScale": 150,
@@ -115,7 +115,7 @@
     "detailScale": 80,
     "footerScale": 70,
     "sideMargin": 10,
-    "colsPc": 4,
+    "colsPc": 5,
     "colsTablet": 4,
     "colsMobile": 2
   },
