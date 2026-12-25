@@ -22,11 +22,11 @@
       "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
     },
     "lich-am": {
-      "version": "2.4.0",
+      "version": "2.5.2",
       "notes": "lịch cho Windows theo chiều ngang và theo hình lịch treo tường, cập nhật lại giao diện cài đặt và giao diện theo tờ lịch treo tường",
       "force": false,
-      "url": "https://github.com/vinhonhat/app/releases/download/APP/lich-am-2.4.0.exe",
-      "sha256": "610d648dfcd4074a86b9c8a54a6066b3523a73c43ee8252665df513cb46d6c89"
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/lich-am-2.5.2.exe",
+      "sha256": "026f9c01b208ec0f94b424aa917c4f94886216f7d909d27a218ad3467b716f55"
     }
   }
 }
