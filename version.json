@@ -1,11 +1,11 @@
 {
   "apps": {
     "QVkey": {
-      "version": "1.2.6",
-      "notes": "Chi co ban 64-bit: bo trong exe32 la duoc.",
+      "version": "1.2.9",
+      "notes": "sửa lỗi không dùng được trong notepad và thêm mục góp ý.",
       "force": true,
       "exe64": "https://github.com/vinhonhat/app/releases/download/APP/QVkey64.exe",
-      "sha256_64": "b397649e437ab6a64606f603fa0293220f5245c01a0ab892a5c45d99da955712"
+      "sha256_64": "04b78da8791288688f0360916b32d7ec880b9b0e49de86efd36e07904546146c"
     },
     "QVTVgo-Desktop": {
       "version": "0.7.0",
