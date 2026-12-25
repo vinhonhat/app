@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đang tải…</title>
 <!-- index.html — lịch sử phiên bản (mỗi lần sửa phải tăng số)
+  1.9.0  Chỉnh cỡ ô ứng dụng (thu phóng cả ô, chiều ngang, chiều dọc, riêng cho điện thoại): ô nhỏ lại, vẫn sát nhau, lề hai bên rộng ra; số ô mỗi hàng tối đa 12/8/4
   1.7.0  Khớp tên mục trong version.json không phân biệt dấu/gạch nối (tên hiển thị "Lịch âm" vẫn đọc được mục "lich-am"); số phiên bản đồng bộ với admin
   1.5.0  Ô app hiển thị phiên bản/ghi chú nhập trong admin (ưu tiên hơn version.json); đọc version.json kiểu {"apps": {...}}, chọn link exe64/exe32 theo máy
   1.4.1  Bản gốc -->
@@ -26,6 +27,8 @@
     --glass-alpha: .38;
     --s-logo: 1.3; --s-name: 1.35; --s-head: .85; --s-cat: .8; --s-title: 1; --s-icon: 1; --s-detail: 1; --s-foot: 1;
     --head-gap: 34px;
+    --tz: 1; --tz-mobile: 1; --tw: 1; --th: 1; --th-icon: 1;
+    --z: var(--tz); --wide: calc(var(--tz) * var(--tw));
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -124,36 +127,42 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Content (opaque) ---------- */
 .layout { flex: 1 0 auto; padding: var(--head-gap) var(--right) 48px var(--left); }
-.category-section { margin-bottom: clamp(28px, 3.4vw, 52px); scroll-margin-top: 90px; }
+.category-section {
+    --gap: calc(clamp(10px, 1.2vw, 22px) * var(--z));
+    /* chỉ phần ô co lại, khoảng cách giữa các ô không giãn ra; phần dư chia đều cho hai lề */
+    width: calc((100% - (var(--cols) - 1) * var(--gap)) * var(--wide) + (var(--cols) - 1) * var(--gap));
+    margin: 0 auto clamp(28px, 3.4vw, 52px); scroll-margin-top: 90px;
+}
 .category-title { margin: 0 0 20px; font-size: calc(clamp(1.3rem, 2.1vw, 2rem) * var(--s-cat)); display: flex; align-items: center; gap: 12px; }
 .cat-ico { width: 1.7em; height: 1.7em; border-radius: 28%; display: grid; place-items: center; flex: none; box-shadow: inset 0 1px 0 #ffffff55, 0 4px 12px #0007; }
 .cat-ico svg { width: 62%; height: 62%; }
 .grid {
-    display: grid; gap: clamp(10px, 1.2vw, 22px);
+    display: grid; gap: var(--gap);
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
 }
 .app-tile {
-    min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
-    padding: clamp(12px, 1.3vw, 22px);
-    border-radius: clamp(20px, 1.8vw, 28px);
+    min-width: 0; display: flex; flex-direction: column; align-items: center; gap: calc(6px * var(--z) * var(--th)); text-align: center;
+    /* chiều dọc: thêm/bớt khoảng đệm trên dưới */
+    padding: max(2px, calc(clamp(12px, 1.3vw, 22px) * var(--z) + (var(--th) - 1) * 40px * var(--z))) calc(clamp(12px, 1.3vw, 22px) * var(--z));
+    border-radius: calc(clamp(20px, 1.8vw, 28px) * var(--z));
     background: var(--surface);
     transition: background-color .2s, transform .2s, box-shadow .2s;
     scroll-margin: 100px 0 40px;
 }
 .app-tile:hover { background: var(--surface-hi); }
-.app-tile > .app-icon { flex: none; margin-bottom: 6px; }
+.app-tile > .app-icon { flex: none; margin-bottom: calc(6px * var(--z) * var(--th)); }
 .app-tile > span { max-width: 100%; }
 .app-icon {
-    width: calc(clamp(76px, 7vw, 132px) * var(--s-icon)); max-width: 100%; height: auto; aspect-ratio: 1; border-radius: 24%;
+    width: calc(clamp(76px, 7vw, 132px) * var(--s-icon) * var(--z) * var(--th-icon)); max-width: 100%; height: auto; aspect-ratio: 1; border-radius: 24%;
     object-fit: contain; background: #151217; box-shadow: 0 10px 24px #0008;
 }
-.title-app { font-weight: 700; font-size: calc(clamp(.95rem, 1.25vw, 1.4rem) * var(--s-title)); line-height: 1.25; overflow-wrap: anywhere; }
-.app-ver { color: var(--orange); font-size: calc(clamp(.82rem, 1vw, 1rem) * var(--s-detail)); font-weight: 700; }
-.download-count { color: var(--muted); font-size: calc(clamp(.82rem, 1vw, 1rem) * var(--s-detail)); }
+.title-app { font-weight: 700; font-size: max(10px, calc(clamp(.95rem, 1.25vw, 1.4rem) * var(--s-title) * var(--z))); line-height: 1.25; overflow-wrap: anywhere; }
+.app-ver { color: var(--orange); font-size: max(9px, calc(clamp(.82rem, 1vw, 1rem) * var(--s-detail) * var(--z))); font-weight: 700; }
+.download-count { color: var(--muted); font-size: max(9px, calc(clamp(.82rem, 1vw, 1rem) * var(--s-detail) * var(--z))); }
 .app-tile > .dl-hint {
     display: inline-flex; align-items: center; gap: .5em; margin-top: auto;
     padding: .45em 1.1em; border-radius: 99px; background: var(--orange); color: #2b1300;
-    font-size: calc(clamp(.82rem, 1vw, 1rem) * var(--s-detail)); font-weight: 700;
+    font-size: max(9px, calc(clamp(.82rem, 1vw, 1rem) * var(--s-detail) * var(--z))); font-weight: 700;
 }
 .dl-hint svg { width: 1.35em; height: 1.35em; flex: none; }
 
@@ -201,7 +210,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     .brand { white-space: normal; }
 }
 @media (max-width: 899px), (orientation: portrait) and (max-width: 1100px) { :root { --cols: var(--cols-tablet); --gutter: 20px; } }
-@media (max-width: 599px) { :root { --cols: var(--cols-mobile); --gutter: 14px; } }
+@media (max-width: 599px) { :root { --cols: var(--cols-mobile); --gutter: 14px; --z: var(--tz-mobile); --wide: var(--tz-mobile); } }
 @media (max-width: 700px) {
     .toolbar { grid-template-columns: minmax(0, 1fr); position: relative; }
     .brand { justify-self: start; }
@@ -288,9 +297,9 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 
 <script>
 (function () {
-    var APP_VERSION = '1.7.0';   /* phiên bản file index.html */
+    var APP_VERSION = '1.9.0';   /* phiên bản file index.html */
     /* Khung rỗng: chỉ để code không lỗi. Toàn bộ nội dung đọc từ config.json */
-    var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };
+    var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, tileScale: 100, tileWidth: 100, tileHeight: 100, tileScaleMobile: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };
 
     var CAT_ICONS = {
         'hot': ['linear-gradient(135deg,#ff9a2e,#f04800)', '<path d="M12 22c4 0 7-2.7 7-6.8 0-4.2-3.2-6.4-4.2-10.2-2.3 1.6-3.3 3.6-3.3 5.6-1.3-.8-2-2.2-2-3.6C7 9 5 11.6 5 15.2 5 19.3 8 22 12 22z" fill="#fff" stroke="none"/>'],
@@ -390,10 +399,17 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
             var n = Number(u[p[0]]);
             if (n >= 40 && n <= 250) st.setProperty(p[1], n / 100); else st.removeProperty(p[1]);
         });
-        [['sideMargin', '--side', 0, 20], ['colsPc', '--cols-pc', 2, 8], ['colsTablet', '--cols-tablet', 2, 6], ['colsMobile', '--cols-mobile', 1, 3]].forEach(function (p) {
+        [['sideMargin', '--side', 0, 20], ['colsPc', '--cols-pc', 2, 12], ['colsTablet', '--cols-tablet', 2, 8], ['colsMobile', '--cols-mobile', 1, 4]].forEach(function (p) {
             var n = Number(u[p[0]]);
             if (n >= p[2] && n <= p[3]) st.setProperty(p[1], String(n)); else st.removeProperty(p[1]);
         });
+        var pct = function (v, lo, hi) { v = Number(v) || 100; return Math.max(lo, Math.min(hi, v)) / 100; };
+        var th = pct(u.tileHeight, 50, 150);
+        st.setProperty('--tz', pct(u.tileScale, 40, 100));
+        st.setProperty('--tz-mobile', pct(u.tileScaleMobile, 60, 100));
+        st.setProperty('--tw', pct(u.tileWidth, 50, 100));
+        st.setProperty('--th', th);
+        st.setProperty('--th-icon', Math.min(1, .4 + .6 * th));   /* ô thấp xuống thì icon cũng nhỏ bớt */
         var g = Number(u.headerGap);
         if (g >= 0 && g <= 150) st.setProperty('--head-gap', g + 'px'); else st.removeProperty('--head-gap');
     }

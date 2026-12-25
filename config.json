@@ -119,21 +119,24 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-25T04:02:21.483Z"
+    "updatedAt": "2026-12-25T04:18:00.336Z"
   },
   "ui": {
-    "logoScale": 150,
-    "nameScale": 126,
+    "logoScale": 131,
+    "nameScale": 130,
     "headlineScale": 80,
     "headerGap": 50,
     "categoryScale": 90,
     "appTitleScale": 91,
-    "iconScale": 90,
-    "tileScale": 100,
+    "iconScale": 86,
+    "tileScale": 75,
+    "tileWidth": 100,
+    "tileHeight": 85,
+    "tileScaleMobile": 85,
     "detailScale": 80,
     "footerScale": 70,
-    "sideMargin": 10,
-    "colsPc": 5,
+    "sideMargin": 5,
+    "colsPc": 3,
     "colsTablet": 4,
     "colsMobile": 2
   },
