@@ -23,10 +23,10 @@
     },
     "lich-am": {
       "version": "2.4.0",
-      "notes": "lịch âm cho PC theo chiều ngang và theo hình lịch treo tường, cập nhật lại giao diện cài đặt và giao diện theo tờ lịch treo tường",
+      "notes": "lịch cho Windows theo chiều ngang và theo hình lịch treo tường, cập nhật lại giao diện cài đặt và giao diện theo tờ lịch treo tường",
       "force": false,
-      "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/lich-am-2.1.0.exe",
-      "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/lich-am-2.4.0.exe",
+      "sha256": "610d648dfcd4074a86b9c8a54a6066b3523a73c43ee8252665df513cb46d6c89"
     }
   }
 }
