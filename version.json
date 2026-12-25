@@ -9,21 +9,21 @@
     },
     "QVTVgo-Desktop": {
       "version": "0.7.0",
-      "notes": "QVTVgo Media Player 0.7.0: đọc version.json gộp nhiều app (apps → QVTVgo-Desktop); đổi phần giới thiệu thành trình phát đa phương tiện; ẩn dòng nguồn và địa chỉ nguồn trong Cài đặt."
+      "notes": "QVTVgo Media Player 0.7.0: đọc version.json gộp nhiều app (apps → QVTVgo-Desktop); đổi phần giới thiệu thành trình phát đa phương tiện; ẩn dòng nguồn và địa chỉ nguồn trong Cài đặt.",
       "force": false,
       "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-Desktop-0.5.5.exe",
       "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
     },
     "QVTVgo": {
       "version": "0.6.9",
-      "notes": "QVTVgo Media Player 0.6.9: đọc version.json gộp nhiều app (apps → QVTVgo-Desktop); đổi phần giới thiệu thành trình phát đa phương tiện; ẩn dòng nguồn và địa chỉ nguồn trong Cài đặt."
+      "notes": "QVTVgo Media Player 0.6.9: đọc version.json gộp nhiều app (apps → QVTVgo-Desktop); đổi phần giới thiệu thành trình phát đa phương tiện; ẩn dòng nguồn và địa chỉ nguồn trong Cài đặt.",
       "force": false,
       "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-0.6.9.exe",
       "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
     },
     "lich-am": {
       "version": "2.4.0",
-      "notes": "lịch âm cho PC theo chiều ngang và theo hình lịch treo tường, cập nhật lại giao diện cài đặt và giao diện theo tờ lịch treo tường"
+      "notes": "lịch âm cho PC theo chiều ngang và theo hình lịch treo tường, cập nhật lại giao diện cài đặt và giao diện theo tờ lịch treo tường",
       "force": false,
       "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/lich-am-2.1.0.exe",
       "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
