@@ -100,12 +100,26 @@
           },
           "version": "",
           "notes": ""
+        },
+        {
+          "id": "appmy2gr29v3qh",
+          "name": "Lịch Âm",
+          "icon": "/img/lich-am.png",
+          "url": "",
+          "version": "",
+          "notes": "",
+          "enabled": true,
+          "versionCheck": {
+            "enabled": true,
+            "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/app/refs/heads/main/version.json",
+            "key": ""
+          }
         }
       ]
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-23T05:25:25.151Z"
+    "updatedAt": "2026-12-25T04:02:21.483Z"
   },
   "ui": {
     "logoScale": 150,
@@ -115,6 +129,7 @@
     "categoryScale": 90,
     "appTitleScale": 91,
     "iconScale": 90,
+    "tileScale": 100,
     "detailScale": 80,
     "footerScale": 70,
     "sideMargin": 10,
