@@ -22,22 +22,22 @@
       "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
     },
     "qv-calendar": {
-      "version": "3.0.1",
-      "notes": "Ban cap nhat moi thay đổi giao diện và cách thức hoạt động",
+      "version": "3.2.1",
+      "notes": "Bản cập nhật thay đổi cài đặt của lịch và thêm thanh dọc hiển thị, thêm ô góp ý để hoàn thiện",
       "force": false,
-      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1.exe",
-      "sha256": "53cd911b9a1ee54ac813ba5f5f4ae59ce9055b44159919b2b6b8f021e6d2cddc",
-      "dmg_arm64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1-arm64.dmg",
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.1.exe",
+      "sha256": "ef6878de5afad577dc18e97bfac1b71511de484ce7687d788399d3c1869e4839",
+      "dmg_arm64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.1-arm64.dmg",
       "sha256_dmg_arm64": "<mã do release.js in ra>",
-      "dmg_x64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1-x64.dmg",
+      "dmg_x64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.1-x64.dmg",
       "sha256_dmg_x64": "<mã do release.js in ra>"
     },
     "lich-am": {
-      "version": "3.0.1",
-      "notes": "Ban cap nhat moi thay đổi giao diện và cách thức hoạt động",
+      "version": "3.2.1",
+      "notes": "Bản cập nhật thay đổi cài đặt của lịch và thêm thanh dọc hiển thị, thêm ô góp ý để hoàn thiện",
       "force": false,
-      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1.exe",
-      "sha256": "53cd911b9a1ee54ac813ba5f5f4ae59ce9055b44159919b2b6b8f021e6d2cddc"
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.1.exe",
+      "sha256": "ef6878de5afad577dc18e97bfac1b71511de484ce7687d788399d3c1869e4839"
     }
   }
 }
