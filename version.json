@@ -21,12 +21,27 @@
       "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-0.6.9.exe",
       "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
     },
-    "lich-am": {
-      "version": "2.5.2",
-      "notes": "lịch cho Windows theo chiều ngang và theo hình lịch treo tường, cập nhật lại giao diện cài đặt và giao diện theo tờ lịch treo tường",
+    "qv-calendar": {
+      "version": "3.0.1",
+      "notes": "Ban cap nhat moi",
       "force": false,
-      "url": "https://github.com/vinhonhat/app/releases/download/APP/lich-am-2.5.2.exe",
-      "sha256": "026f9c01b208ec0f94b424aa917c4f94886216f7d909d27a218ad3467b716f55"
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1.exe",
+      "sha256": "53cd911b9a1ee54ac813ba5f5f4ae59ce9055b44159919b2b6b8f021e6d2cddc",
+      "dmg_arm64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1-arm64.dmg",
+      "sha256_dmg_arm64": "<mã do release.js in ra>",
+      "dmg_x64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1-x64.dmg",
+      "sha256_dmg_x64": "<mã do release.js in ra>"
+    },
+    "lich-am": {
+      "version": "3.0.1",
+      "notes": "Ban cap nhat moi",
+      "force": false,
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1.exe",
+      "sha256": "53cd911b9a1ee54ac813ba5f5f4ae59ce9055b44159919b2b6b8f021e6d2cddc"
     }
   }
 }
+
+
+
+
