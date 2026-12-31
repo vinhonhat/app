@@ -23,7 +23,7 @@
     },
     "qv-calendar": {
       "version": "3.0.1",
-      "notes": "Ban cap nhat moi",
+      "notes": "Ban cap nhat moi thay đổi giao diện và cách thức hoạt động, thêm mục góp ý chỉnh sửa",
       "force": false,
       "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1.exe",
       "sha256": "53cd911b9a1ee54ac813ba5f5f4ae59ce9055b44159919b2b6b8f021e6d2cddc",
@@ -34,7 +34,7 @@
     },
     "lich-am": {
       "version": "3.0.1",
-      "notes": "Ban cap nhat moi",
+      "notes": "Ban cap nhat moi thay đổi giao diện và cách thức hoạt động, thêm mục góp ý chỉnh sửa",
       "force": false,
       "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.0.1.exe",
       "sha256": "53cd911b9a1ee54ac813ba5f5f4ae59ce9055b44159919b2b6b8f021e6d2cddc"
