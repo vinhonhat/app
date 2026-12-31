@@ -22,22 +22,22 @@
       "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
     },
     "qv-calendar": {
-      "version": "3.2.1",
+      "version": "3.2.5",
       "notes": "Bản cập nhật thay đổi cài đặt của lịch và thêm thanh dọc hiển thị, thêm ô góp ý để hoàn thiện",
       "force": false,
-      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.1.exe",
-      "sha256": "ef6878de5afad577dc18e97bfac1b71511de484ce7687d788399d3c1869e4839",
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.5.exe",
+      "sha256": "ffc766d01d79620708dd9fd46901657beef2b9674a9208d6e22f1b6496d930cb",
       "dmg_arm64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.1-arm64.dmg",
       "sha256_dmg_arm64": "<mã do release.js in ra>",
       "dmg_x64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.1-x64.dmg",
       "sha256_dmg_x64": "<mã do release.js in ra>"
     },
     "lich-am": {
-      "version": "3.2.1",
+      "version": "3.2.5",
       "notes": "Bản cập nhật thay đổi cài đặt của lịch và thêm thanh dọc hiển thị, thêm ô góp ý để hoàn thiện",
       "force": false,
-      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.1.exe",
-      "sha256": "ef6878de5afad577dc18e97bfac1b71511de484ce7687d788399d3c1869e4839"
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.5.exe",
+      "sha256": "ffc766d01d79620708dd9fd46901657beef2b9674a9208d6e22f1b6496d930cb"
     }
   }
 }
