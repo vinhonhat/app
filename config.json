@@ -47,13 +47,13 @@
   "categories": [
     {
       "id": "tv",
-      "name": "Truyền Hình",
+      "name": "Android",
       "icon": "tv",
       "enabled": true,
       "apps": [
         {
           "id": "getout-apk",
-          "name": "QVTVgo Android",
+          "name": "QVTVgo ",
           "icon": "/img/qvtvgo.png",
           "url": "",
           "enabled": true,
@@ -64,13 +64,28 @@
             "field": ""
           },
           "version": "",
-          "notes": ""
-        },
+          "notes": "",
+          "badge": "",
+          "verStyle": "short"
+        }
+      ],
+      "logos": {
+        "android": true
+      }
+    },
+    {
+      "id": "catmxh4169u2af",
+      "name": "Ứng dụng PC",
+      "icon": "may",
+      "enabled": true,
+      "apps": [
         {
-          "id": "appmx8lcryu41l",
-          "name": "QVTVgo Windows",
+          "id": "appmybb06br16g",
+          "name": "QVTVgo",
           "icon": "/img/qvtvgo.png",
-          "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-Desktop-0.5.5.exe",
+          "url": "https://raw.githubusercontent.com/vinhonhat/app/refs/heads/main/version.json",
+          "version": "",
+          "notes": "",
           "enabled": true,
           "versionCheck": {
             "enabled": true,
@@ -78,17 +93,10 @@
             "key": "",
             "field": ""
           },
-          "version": "",
-          "notes": ""
-        }
-      ]
-    },
-    {
-      "id": "catmxh4169u2af",
-      "name": "Ứng dụng Windows",
-      "icon": "manhinh",
-      "enabled": true,
-      "apps": [
+          "badge": "",
+          "badgeIcon": "ph-windows-logo",
+          "verStyle": "short"
+        },
         {
           "id": "appmxh41f7m6sa",
           "name": "QVKey",
@@ -104,11 +112,13 @@
           "version": "",
           "notes": "",
           "about": "ứng dụng cho người Việt Nam dùng 2 ngôn ngữ Việt và Nhật thuận tiện hơn",
-          "badge": "Windows"
+          "badge": "",
+          "verStyle": "short",
+          "badgeIcon": "ph-windows-logo"
         },
         {
           "id": "appmy2f0y8r2mx",
-          "name": "QV Calendar",
+          "name": "QVCalendar",
           "icon": "/img/lich-am.png",
           "url": "",
           "version": "",
@@ -121,19 +131,13 @@
             "field": ""
           },
           "about": "Ứng dụng lịch cho PC hiện theo cả chiều ngang dọc, theo lịch treo tường",
-          "badge": "Windows"
-        }
-      ]
-    },
-    {
-      "id": "catmyb7jze15wo",
-      "name": "Ứng dụng MacOS",
-      "icon": "may",
-      "enabled": true,
-      "apps": [
+          "badge": "",
+          "badgeIcon": "ph-windows-logo",
+          "verStyle": "short"
+        },
         {
-          "id": "appmyb7kdnd7ck",
-          "name": "QV Calendar",
+          "id": "appmybb5cyv4po",
+          "name": "QVCalendar",
           "icon": "/img/lich-am.png",
           "url": "",
           "version": "",
@@ -146,11 +150,13 @@
             "field": "dmg_arm64"
           },
           "about": "Ứng dụng lịch cho MacBook chạy chip M, hiện theo cả chiều ngang dọc, theo lịch treo tường",
-          "badge": "Chip M"
+          "badge": "silicon",
+          "badgeIcon": "ph-apple-logo",
+          "verStyle": "short"
         },
         {
-          "id": "appmyba74fn46p",
-          "name": "QV Calendar",
+          "id": "appmybb5ifa72o",
+          "name": "QVCalendar",
           "icon": "/img/lich-am.png",
           "url": "",
           "version": "",
@@ -162,14 +168,19 @@
             "key": "",
             "field": "dmg_x64"
           },
+          "about": "Ứng dụng lịch cho MacBook chạy chip intel, hiện theo cả chiều ngang dọc, theo lịch treo tường",
           "badge": "intel",
-          "about": "Ứng dụng lịch cho MacBook chạy chip intel, hiện theo cả chiều ngang dọc, theo lịch treo tường"
+          "badgeIcon": "ph-apple-logo",
+          "verStyle": "short"
         }
-      ]
+      ],
+      "logos": {
+        "win": false
+      }
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-31T08:14:50.506Z"
+    "updatedAt": "2026-12-31T09:04:20.161Z"
   },
   "ui": {
     "logoScale": 150,

@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đang tải…</title>
 <!-- index.html — lịch sử phiên bản (mỗi lần sửa phải tăng số)
+  2.0.3  Mỗi mục bật/tắt được nhiều logo cùng lúc (Windows, Apple, Android)
+  2.0.2  Biểu tượng mục có thêm Windows, Apple, Android (Phosphor)
+  2.0.1  Logo Phosphor (Windows, Apple, Android) trong nhãn phiên bản
+  2.0.0  Nhãn và kiểu phiên bản cho từng app, giới thiệu khi rê icon, chọn link theo nền tảng; đồng bộ với admin
   1.9.0  Chỉnh cỡ ô ứng dụng (thu phóng cả ô, chiều ngang, chiều dọc, riêng cho điện thoại): ô nhỏ lại, vẫn sát nhau, lề hai bên rộng ra; số ô mỗi hàng tối đa 12/8/4
   1.7.0  Khớp tên mục trong version.json không phân biệt dấu/gạch nối (tên hiển thị "Lịch âm" vẫn đọc được mục "lich-am"); số phiên bản đồng bộ với admin
   1.5.0  Ô app hiển thị phiên bản/ghi chú nhập trong admin (ưu tiên hơn version.json); đọc version.json kiểu {"apps": {...}}, chọn link exe64/exe32 theo máy
@@ -247,7 +251,13 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 .boot p { margin: 0; }
 .boot .action { padding: 11px 26px; font-weight: 700; }
 .app-badge{display:inline-block;font-size:.68em;font-weight:600;line-height:1.5;padding:0 6px;border-radius:6px;background:#ffd34d;color:#1a1a1a;vertical-align:middle;white-space:nowrap}
+.app-meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.app-badge img{height:1.15em;width:auto;vertical-align:-.2em;margin-right:3px}
+.app-badge img:only-child{margin-right:0}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<style>.app-badge i{font-size:1.3em;vertical-align:-.2em;margin-right:3px}.app-badge i:only-child{margin-right:0}</style>
+<style>.cat-ico i{font-size:1.4em;color:#fff;line-height:1}</style>
 </head>
 <body>
 
@@ -298,7 +308,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 
 <script>
 (function () {
-    var APP_VERSION = '1.9.0';   /* phiên bản file index.html */
+    var APP_VERSION = '2.0.3';   /* phiên bản file index.html */
     /* Khung rỗng: chỉ để code không lỗi. Toàn bộ nội dung đọc từ config.json */
     var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, tileScale: 100, tileWidth: 100, tileHeight: 100, tileScaleMobile: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };
 
@@ -503,10 +513,13 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     }
 
     /* ---------- Danh mục & ô ứng dụng ---------- */
-    function section(id, title, iconKey) {
+    function section(id, title, iconKey, logos) {
         var s = el('section', 'category-section'); s.id = id;
         var h = el('h2', 'category-title'), ic = CAT_ICONS[iconKey] || CAT_ICONS.khac;
         h.innerHTML = '<span class="cat-ico" style="background:' + ic[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ic[1] + '</svg></span>';
+        if (/^ph-/.test(iconKey || '')) h.innerHTML = '<span class="cat-ico" style="background:#4b5563"><i class="ph-duotone ' + esc(iconKey) + '"></i></span>';
+        var on = [['win', 'windows'], ['apple', 'apple'], ['android', 'android']].filter(function (p) { return logos && logos[p[0]]; });
+        if (on.length) h.innerHTML = on.map(function (p) { return '<span class="cat-ico" style="background:#4b5563"><i class="ph-duotone ph-' + p[1] + '-logo"></i></span>'; }).join('');   /* không tích logo nào thì dùng biểu tượng đã chọn */
         h.append(title);
         s.append(h);
         var g = el('div', 'grid'); s.append(g);
@@ -517,7 +530,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     function applyVer(t, info) {
         var repo = !!jsonUrlOf(t.app);   /* bật version.json: ưu tiên dữ liệu trong file */
         var ver = repo ? info.version : t.app.version, notes = repo ? info.notes : t.app.notes;
-        if (ver) { t.ver.textContent = 'Phiên bản ' + ver; t.ver.hidden = false; t.ver.title = notes || ''; }
+        if (ver) { t.ver.textContent = (t.app.verStyle === 'short' || (!t.app.verStyle && t.app.badge)) ? 'V' + String(ver).replace(/^v/i, '') : 'Phiên bản ' + ver; t.ver.hidden = false; t.ver.title = notes || ''; }
         if (info.apk) {
             t.url = new URL(info.apk, location.href).href;
             t.file = fileOf(t.url) || t.file || 'app.apk';
@@ -537,8 +550,8 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
         var showCount = cfg.features.showCount && !!cfg.features.apiUrl;
         var count = el('span', 'download-count', showCount ? 'Đang tải số lượt...' : '');
         count.hidden = !showCount;
-        var title = el('span', 'title-app', app.name); if (app.badge) title.append(' ', el('span', 'app-badge', app.badge));
-        a.append(img, title, ver, count, dlHint());
+        var title = el('span', 'title-app', app.name); var meta = el('span', 'app-meta'); meta.append(ver); if (app.badge || app.badgeIcon) { var bd = el('span', 'app-badge'); if (/^ph-/.test(app.badgeIcon || '')) bd.append(el('i', 'ph-duotone ' + app.badgeIcon)); else if (app.badgeIcon) { var bi = el('img'); bi.src = app.badgeIcon; bi.alt = ''; bi.onerror = function () { this.remove(); }; bd.append(bi); } if (app.badge) bd.append(app.badge); meta.append(bd); }
+        a.append(img, title, meta, count, dlHint());
         var t = { app: app, a: a, key: key, url: staticUrl, file: fileOf(staticUrl), name: app.name, ver: ver, count: count, n: 0 };
         (byKey[key] = byKey[key] || []).push(t);
         if (app.version || app.notes) applyVer(t, { version: app.version, notes: app.notes });   /* ghi tay */
@@ -712,7 +725,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
                 return a.enabled !== false && (a.url || jsonUrlOf(a));
             });
             if (!apps.length) return;
-            var grid = section('cat-' + (cat.id || i), cat.name || '', cat.icon);
+            var grid = section('cat-' + (cat.id || i), cat.name || '', cat.icon, cat.logos);
             apps.forEach(function (app) {
                 var t = makeTile(app); entries.push(t); grid.append(t.a);
             });
