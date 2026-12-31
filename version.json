@@ -21,12 +21,27 @@
       "url": "https://github.com/vinhonhat/QVTVgo/releases/download/v0.5.1/QVTVgo-0.6.9.exe",
       "sha256": "6eb0b90a8d3d3c1d50f2d226bd2674562c402527db399e92ba4558b9dfb2fb82"
     },
-    "lich-am": {
-      "version": "2.5.2",
-      "notes": "lịch cho Windows theo chiều ngang và theo hình lịch treo tường, cập nhật lại giao diện cài đặt và giao diện theo tờ lịch treo tường",
+    "qv-calendar": {
+      "version": "3.2.5",
+      "notes": "Bản cập nhật thay đổi cài đặt của lịch và thêm thanh dọc hiển thị, thêm ô góp ý để hoàn thiện",
       "force": false,
-      "url": "https://github.com/vinhonhat/app/releases/download/APP/lich-am-2.5.2.exe",
-      "sha256": "026f9c01b208ec0f94b424aa917c4f94886216f7d909d27a218ad3467b716f55"
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.5.exe",
+      "sha256": "ffc766d01d79620708dd9fd46901657beef2b9674a9208d6e22f1b6496d930cb",
+      "dmg_arm64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.5-arm64.dmg",
+      "sha256_dmg_arm64": "99d644df54cbe7bfadde39ea08c3fc75086496ba042f62659e9c2472f71f8beb",
+      "dmg_x64": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.5-x64.dmg",
+      "sha256_dmg_x64": "df9f9e932578af4e97de936f15f364b51362692da9712a09b8a8b126d8c162d2"
+    },
+    "lich-am": {
+      "version": "3.2.5",
+      "notes": "Bản cập nhật thay đổi cài đặt của lịch và thêm thanh dọc hiển thị, thêm ô góp ý để hoàn thiện",
+      "force": false,
+      "url": "https://github.com/vinhonhat/app/releases/download/APP/qv-calendar-3.2.5.exe",
+      "sha256": "ffc766d01d79620708dd9fd46901657beef2b9674a9208d6e22f1b6496d930cb"
     }
   }
 }
+
+
+
+
