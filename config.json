@@ -60,7 +60,8 @@
           "versionCheck": {
             "enabled": true,
             "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/version.json",
-            "key": ""
+            "key": "",
+            "field": ""
           },
           "version": "",
           "notes": ""
@@ -74,7 +75,8 @@
           "versionCheck": {
             "enabled": true,
             "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/desktop-version.json",
-            "key": ""
+            "key": "",
+            "field": ""
           },
           "version": "",
           "notes": ""
@@ -84,7 +86,7 @@
     {
       "id": "catmxh4169u2af",
       "name": "Ứng dụng Windows",
-      "icon": "khac",
+      "icon": "manhinh",
       "enabled": true,
       "apps": [
         {
@@ -96,14 +98,17 @@
           "versionCheck": {
             "enabled": true,
             "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/app/refs/heads/main/version.json",
-            "key": ""
+            "key": "",
+            "field": ""
           },
           "version": "",
-          "notes": ""
+          "notes": "",
+          "about": "ứng dụng cho người Việt Nam dùng 2 ngôn ngữ Việt và Nhật thuận tiện hơn",
+          "badge": "Windows"
         },
         {
-          "id": "appmy2gr29v3qh",
-          "name": "Lịch Âm",
+          "id": "appmy2f0y8r2mx",
+          "name": "QV Calendar",
           "icon": "/img/lich-am.png",
           "url": "",
           "version": "",
@@ -112,31 +117,76 @@
           "versionCheck": {
             "enabled": true,
             "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/app/refs/heads/main/version.json",
-            "key": ""
-          }
+            "key": "",
+            "field": ""
+          },
+          "about": "Ứng dụng lịch cho PC hiện theo cả chiều ngang dọc, theo lịch treo tường",
+          "badge": "Windows"
+        }
+      ]
+    },
+    {
+      "id": "catmyb7jze15wo",
+      "name": "Ứng dụng MacOS",
+      "icon": "may",
+      "enabled": true,
+      "apps": [
+        {
+          "id": "appmyb7kdnd7ck",
+          "name": "QV Calendar",
+          "icon": "/img/lich-am.png",
+          "url": "",
+          "version": "",
+          "notes": "",
+          "enabled": true,
+          "versionCheck": {
+            "enabled": true,
+            "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/app/refs/heads/main/version.json",
+            "key": "",
+            "field": "dmg_arm64"
+          },
+          "about": "Ứng dụng lịch cho MacBook chạy chip M, hiện theo cả chiều ngang dọc, theo lịch treo tường",
+          "badge": "Chip M"
+        },
+        {
+          "id": "appmyba74fn46p",
+          "name": "QV Calendar",
+          "icon": "/img/lich-am.png",
+          "url": "",
+          "version": "",
+          "notes": "",
+          "enabled": true,
+          "versionCheck": {
+            "enabled": true,
+            "jsonUrl": "https://raw.githubusercontent.com/vinhonhat/app/refs/heads/main/version.json",
+            "key": "",
+            "field": "dmg_x64"
+          },
+          "badge": "intel",
+          "about": "Ứng dụng lịch cho MacBook chạy chip intel, hiện theo cả chiều ngang dọc, theo lịch treo tường"
         }
       ]
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-25T04:18:00.336Z"
+    "updatedAt": "2026-12-31T08:14:50.506Z"
   },
   "ui": {
-    "logoScale": 131,
-    "nameScale": 130,
+    "logoScale": 150,
+    "nameScale": 126,
     "headlineScale": 80,
     "headerGap": 50,
     "categoryScale": 90,
     "appTitleScale": 91,
-    "iconScale": 86,
-    "tileScale": 75,
+    "iconScale": 90,
+    "tileScale": 143,
     "tileWidth": 100,
-    "tileHeight": 85,
-    "tileScaleMobile": 85,
+    "tileHeight": 100,
+    "tileScaleMobile": 100,
     "detailScale": 80,
     "footerScale": 70,
-    "sideMargin": 5,
-    "colsPc": 3,
+    "sideMargin": 10,
+    "colsPc": 5,
     "colsTablet": 4,
     "colsMobile": 2
   },

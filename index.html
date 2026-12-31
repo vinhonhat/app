@@ -246,6 +246,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 .boot { color: var(--muted); padding: 24px 0; display: grid; gap: 14px; justify-items: start; }
 .boot p { margin: 0; }
 .boot .action { padding: 11px 26px; font-weight: 700; }
+.app-badge{display:inline-block;font-size:.68em;font-weight:600;line-height:1.5;padding:0 6px;border-radius:6px;background:#ffd34d;color:#1a1a1a;vertical-align:middle;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -302,6 +303,8 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, tileScale: 100, tileWidth: 100, tileHeight: 100, tileScaleMobile: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };
 
     var CAT_ICONS = {
+        'may': ['#4b5563', '<rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/>'],
+        'manhinh': ['#2563eb', '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'],
         'hot': ['linear-gradient(135deg,#ff9a2e,#f04800)', '<path d="M12 22c4 0 7-2.7 7-6.8 0-4.2-3.2-6.4-4.2-10.2-2.3 1.6-3.3 3.6-3.3 5.6-1.3-.8-2-2.2-2-3.6C7 9 5 11.6 5 15.2 5 19.3 8 22 12 22z" fill="#fff" stroke="none"/>'],
         'youtube': ['#ff0033', '<rect x="2.5" y="5" width="19" height="14" rx="4" fill="#fff" stroke="none"/><path d="M10 9v6l5-3z" fill="#ff0033" stroke="none"/>'],
         'phim': ['linear-gradient(135deg,#8b5cf6,#5b21b6)', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'],
@@ -512,9 +515,9 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     }
 
     function applyVer(t, info) {
-        var ver = t.app.version || info.version, notes = t.app.notes || info.notes;   /* ghi trong admin được ưu tiên hơn version.json */
-        if (ver) { t.ver.textContent = 'Phiên bản ' + ver; t.ver.hidden = false; }
-        if (notes) t.a.title = notes;
+        var repo = !!jsonUrlOf(t.app);   /* bật version.json: ưu tiên dữ liệu trong file */
+        var ver = repo ? info.version : t.app.version, notes = repo ? info.notes : t.app.notes;
+        if (ver) { t.ver.textContent = 'Phiên bản ' + ver; t.ver.hidden = false; t.ver.title = notes || ''; }
         if (info.apk) {
             t.url = new URL(info.apk, location.href).href;
             t.file = fileOf(t.url) || t.file || 'app.apk';
@@ -523,22 +526,23 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     }
 
     function makeTile(app) {
-        var staticUrl = app.url ? new URL(app.url, location.href).href : '';
+        var staticUrl = app.url && !(jsonUrlOf(app) && app.versionCheck.field) ? new URL(app.url, location.href).href : '';
         var key = appKey(app);
         var a = el('a', 'app-tile');
         a.href = staticUrl || '#';
         if (staticUrl) a.setAttribute('download', fileOf(staticUrl));
         a.setAttribute('aria-label', 'Tải về ' + app.name);
-        var img = el('img', 'app-icon'); img.src = iconSrc(app.icon); img.alt = ''; img.loading = 'lazy';
+        var img = el('img', 'app-icon'); img.src = iconSrc(app.icon); img.alt = ''; img.title = app.about || ''; img.loading = 'lazy';
         var ver = el('span', 'app-ver'); ver.hidden = true;
         var showCount = cfg.features.showCount && !!cfg.features.apiUrl;
         var count = el('span', 'download-count', showCount ? 'Đang tải số lượt...' : '');
         count.hidden = !showCount;
-        a.append(img, el('span', 'title-app', app.name), ver, count, dlHint());
+        var title = el('span', 'title-app', app.name); if (app.badge) title.append(' ', el('span', 'app-badge', app.badge));
+        a.append(img, title, ver, count, dlHint());
         var t = { app: app, a: a, key: key, url: staticUrl, file: fileOf(staticUrl), name: app.name, ver: ver, count: count, n: 0 };
         (byKey[key] = byKey[key] || []).push(t);
         if (app.version || app.notes) applyVer(t, { version: app.version, notes: app.notes });   /* ghi tay */
-        var vc = verCache[key];
+        var vc = verCache[app.id || app.name];
         if (vc && vc.src === jsonUrlOf(app)) applyVer(t, vc);   /* version.json chỉ bổ sung chỗ admin để trống */
         bind(t);
         return t;
@@ -648,16 +652,16 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
                 var src = jsonUrlOf(app);
                 if (app.enabled === false || !src) return;
                 var key = appKey(app);
-                if (verCache[key] && verCache[key].src === src) return;
+                var vk = app.id || app.name; if (verCache[vk] && verCache[vk].src === src) return;
                 var u = src + (src.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
                 fetchT(u, {}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
                     .then(function (d) {
                         var e = entryFor(d, app);
                         if (!e) return;   /* file có "apps" nhưng không có mục cho app này: giữ nguyên bản ghi tay */
-                        var info = { src: src, version: pickVersion(e), notes: pickField(e, ['notes', 'note', 'changelog', 'description']), apk: pickBuildUrl(e) };
-                        verCache[key] = info;
+                        var info = { src: src, version: pickVersion(e), notes: pickField(e, ['notes', 'note', 'changelog', 'description']), apk: app.versionCheck.field ? String(e[app.versionCheck.field] || '') : pickBuildUrl(e) };
+                        verCache[vk] = info;
                         if (tk !== token) return;
-                        (byKey[key] || []).forEach(function (t) { applyVer(t, info); });
+                        (byKey[key] || []).forEach(function (t) { if (t.app === app) applyVer(t, info); });
                     }).catch(function () {});
             });
         });
