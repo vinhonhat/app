@@ -49,7 +49,7 @@
       "id": "tv",
       "name": "Android",
       "icon": "tv",
-      "enabled": true,
+      "enabled": false,
       "apps": [
         {
           "id": "getout-apk",
@@ -76,7 +76,7 @@
     },
     {
       "id": "catmxh4169u2af",
-      "name": "Ứng dụng PC",
+      "name": "Ứng dụng ",
       "icon": "may",
       "enabled": true,
       "apps": [
@@ -95,8 +95,20 @@
             "field": ""
           },
           "badge": "",
-          "badgeIcon": "ph-windows-logo",
-          "verStyle": "short"
+          "badgeIcon": "",
+          "verStyle": "short",
+          "dl": {
+            "0": {
+              "link": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/desktop-version.json",
+              "label": "Windows"
+            },
+            "1": {
+              "link": "https://raw.githubusercontent.com/vinhonhat/QVTVgo/refs/heads/main/version.json",
+              "field": "apkUrl",
+              "label": "Android"
+            }
+          },
+          "about": "Ứng dụng xem m3u cho mọi người, phiên bản dành cho windows và android"
         },
         {
           "id": "appmxh41f7m6sa",
@@ -157,7 +169,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2027-01-02T04:39:39.946Z"
+    "updatedAt": "2027-01-02T08:40:36.968Z"
   },
   "ui": {
     "logoScale": 150,
