@@ -66,7 +66,8 @@
           "version": "",
           "notes": "",
           "badge": "",
-          "verStyle": "short"
+          "verStyle": "short",
+          "badgeIcon": "ph-android-logo"
         }
       ],
       "logos": {
@@ -134,20 +135,20 @@
           "badge": "",
           "badgeIcon": "",
           "verStyle": "short",
-          "dl": {
-            "0": {
+          "dl": [
+            {
               "field": "url",
               "label": "Windows"
             },
-            "1": {
+            {
               "field": "dmg_x64",
               "label": "Chip M"
             },
-            "2": {
+            {
               "field": "dmg_arm64",
               "label": "Intel"
             }
-          }
+          ]
         }
       ],
       "logos": {
@@ -156,7 +157,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2027-01-02T04:31:48.979Z"
+    "updatedAt": "2027-01-02T04:39:39.946Z"
   },
   "ui": {
     "logoScale": 150,
