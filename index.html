@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đang tải…</title>
 <!-- index.html — lịch sử phiên bản (mỗi lần sửa phải tăng số)
+  2.2.4  Khung chọn bản tự ẩn sau 5 giây không thao tác
+  2.2.3  Sửa danh sách bản tải bị lưu sai dạng làm trống admin
+  2.2.2  Mở bằng file trên máy vẫn thấy ảnh; admin báo lỗi ra màn hình khi không dựng được danh sách
+  2.2.1  Chọn bản tải nằm đè ngay trong ô ứng dụng
+  2.2.0  Cửa sổ chọn bản tải; mỗi app thêm nhiều bản (từ version.json hoặc link riêng)
+  2.1.0  Gộp nhiều bản tải vào một ô; ô tích V rút gọn; ảnh tải lên lưu vào img/
   2.0.3  Mỗi mục bật/tắt được nhiều logo cùng lúc (Windows, Apple, Android)
   2.0.2  Biểu tượng mục có thêm Windows, Apple, Android (Phosphor)
   2.0.1  Logo Phosphor (Windows, Apple, Android) trong nhãn phiên bản
@@ -258,6 +264,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>.app-badge i{font-size:1.3em;vertical-align:-.2em;margin-right:3px}.app-badge i:only-child{margin-right:0}</style>
 <style>.cat-ico i{font-size:1.4em;color:#fff;line-height:1}</style>
+<style>.dl-pop{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:safe center;gap:7px;padding:12px;box-sizing:border-box;overflow:auto;border-radius:inherit;background:rgba(20,17,24,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-align:center;cursor:default}.dl-pop button{flex:none;width:100%;padding:8px 4px;border-radius:999px;border:1px solid #ffad75;background:none;color:inherit;font:inherit;font-size:.85em;cursor:pointer}.dl-pop .dl-opt:not(:disabled):hover{background:#ffad75;color:#1a1a1a}.dl-pop button:disabled{opacity:.45;cursor:default}.dl-pop .dl-close{position:absolute;top:4px;right:6px;width:28px;padding:0;border:0;font-size:1.3rem;line-height:28px}</style>
 </head>
 <body>
 
@@ -308,7 +315,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
 
 <script>
 (function () {
-    var APP_VERSION = '2.0.3';   /* phiên bản file index.html */
+    var APP_VERSION = '2.2.4';   /* phiên bản file index.html */
     /* Khung rỗng: chỉ để code không lỗi. Toàn bộ nội dung đọc từ config.json */
     var BASE = { site: { title: '', name: '', nameAccent: '', tagline: '', headline: '', headlineAccent: '', logo: '' }, features: { showCount: false, showHot: false, hotCount: 8, showSupport: false, showContact: false, showFullscreen: false, showVersion: false, apiUrl: '' }, support: { title: '', text: '', qr: '' }, contact: { title: '', subtitle: '', items: { phone: { enabled: false, value: '', qr: '' }, zalo: { enabled: false, value: '', qr: '' }, facebook: { enabled: false, value: '', qr: '' } } }, categories: [], meta: { updatedAt: '' }, ui: { logoScale: 130, nameScale: 135, headlineScale: 85, headerGap: 34, categoryScale: 80, appTitleScale: 100, iconScale: 100, tileScale: 100, tileWidth: 100, tileHeight: 100, tileScaleMobile: 100, detailScale: 100, footerScale: 100, sideMargin: 8, colsPc: 5, colsTablet: 4, colsMobile: 2 }, footer: { enabled: true, headerButton: false, text: '', link1: { label: '', url: '' }, link2: { label: '', url: '' }, link3: { label: '', url: '' }, link4: { label: '', url: '' }, social: { facebook: '', messenger: '', tiktok: '' }, copyright: '' }, download: { icon: 'tray', text: 'Tải về' } };
 
@@ -358,7 +365,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
         }
         return out;
     }
-    function iconSrc(i) { i = i || ''; return /^(https?:|data:|\/|\.\/)|\/|\.(png|jpe?g|webp|svg|gif)$/i.test(i) ? i : 'icons/' + i + '.png'; }
+    function iconSrc(i) { i = i || ''; if (!/^https?:$/.test(location.protocol) && /^\/(?!\/)/.test(i)) i = i.slice(1); /* mở bằng file: /img/x -> img/x */ return /^(https?:|data:|\/|\.\/)|\/|\.(png|jpe?g|webp|svg|gif)$/i.test(i) ? i : 'icons/' + i + '.png'; }
     function fileOf(u) { try { return decodeURIComponent(new URL(u, location.href).pathname.split('/').pop()); } catch (e) { return ''; } }
     function keyOf(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
     function appKey(app) {
@@ -530,7 +537,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     function applyVer(t, info) {
         var repo = !!jsonUrlOf(t.app);   /* bật version.json: ưu tiên dữ liệu trong file */
         var ver = repo ? info.version : t.app.version, notes = repo ? info.notes : t.app.notes;
-        if (ver) { t.ver.textContent = (t.app.verStyle === 'short' || (!t.app.verStyle && t.app.badge)) ? 'V' + String(ver).replace(/^v/i, '') : 'Phiên bản ' + ver; t.ver.hidden = false; t.ver.title = notes || ''; }
+        if (ver) { t.ver.textContent = (t.app.verShort != null ? t.app.verShort : (t.app.verStyle === 'short' || (!t.app.verStyle && !!t.app.badge))) ? 'V' + String(ver).replace(/^v/i, '') : 'Phiên bản ' + ver; t.ver.hidden = false; t.ver.title = notes || ''; }
         if (info.apk) {
             t.url = new URL(info.apk, location.href).href;
             t.file = fileOf(t.url) || t.file || 'app.apk';
@@ -539,7 +546,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
     }
 
     function makeTile(app) {
-        var staticUrl = app.url && !(jsonUrlOf(app) && app.versionCheck.field) ? new URL(app.url, location.href).href : '';
+        var staticUrl = app.url && !(jsonUrlOf(app) && (app.versionCheck.field || dlList(app).length)) ? new URL(app.url, location.href).href : '';
         var key = appKey(app);
         var a = el('a', 'app-tile');
         a.href = staticUrl || '#';
@@ -566,9 +573,44 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
         if (cfg.features.showCount && cfg.features.apiUrl) t.count.textContent = fmt.format(n) + ' lượt tải';
     }
 
+    function dlList(a) { if (a.dl) return Object.values(a.dl).filter(Boolean);   /* nhận cả mảng lẫn dạng {"0":…} */
+        return [['url', 'Windows'], ['dmg_arm64', 'Mac chip Apple'], ['dmg_x64', 'Mac Intel']].filter(function (p) { return a.builds && a.builds[p[0]]; }).map(function (p) { return { label: p[1], field: p[0], link: '' }; }); }
+    function buildUrl(app, v, entry) {   /* link riêng, hoặc lấy trường v.field trong mục version.json */
+        if (v.link && !/\.json(\?|$)/i.test(v.link)) return v.link;
+        return entry && entry[v.field || 'url'] ? String(entry[v.field || 'url']) : '';
+    }
+    function chooseBuild(t, list) {
+        var cache = verCache[t.app.id || t.app.name], dlg = el('span', 'dl-pop');
+        if (t.a.querySelector('.dl-pop')) return;
+        function go(url) { t.url = new URL(url, location.href).href; t.file = fileOf(t.url); t.picked = true; dlg.remove(); t.a.click(); }
+        dlg.append(el('strong', '', 'Chọn bản'));
+        var opts = list.map(function (v) {
+            var os = /^dmg/.test(v.field) || /mac|apple|intel/i.test(v.label) ? 'apple' : v.field === 'apkUrl' || /android/i.test(v.label) ? 'android' : 'windows';
+            var b = el('button', 'dl-opt'); b.type = 'button'; b.disabled = true;
+            b.append(el('i', 'ph-duotone ph-' + os + '-logo'), ' ', v.label || v.field || 'Tải về');
+            function ready(url) { if (!url) { b.append(' (chưa có)'); return; } b.disabled = false; b.onclick = function () { go(url); }; }
+            if (v.link && /\.json(\?|$)/i.test(v.link)) fetchT(v.link, {}).then(function (r) { return r.json(); }).then(function (d) { ready(buildUrl(t.app, v, entryFor(d, t.app))); }).catch(function () { ready(''); });
+            else ready(buildUrl(t.app, v, cache && cache.entry));
+            dlg.append(b); return b;
+        });
+        if (opts.length === 1 && !opts[0].disabled) { opts[0].click(); return; }
+        var x = el('button', 'dl-close', '×'); x.type = 'button'; x.title = 'Đóng';
+        dlg.append(x);
+        /* lớp phủ nằm trong ô: chặn để bấm vào đó không tính là bấm vào ô */
+        dlg.onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (e.target === dlg || e.target === x) dlg.remove(); };
+        dlg.onkeydown = function (e) { e.stopPropagation(); if (e.key === 'Escape') dlg.remove(); };
+        t.a.style.position = 'relative'; t.a.append(dlg);
+        /* 5 giây không thao tác thì tự ẩn; rê chuột, chạm hoặc bấm phím thì đếm lại */
+        var timer, arm = function () { clearTimeout(timer); timer = setTimeout(function () { dlg.remove(); }, 5000); };
+        ['pointermove', 'pointerdown', 'keydown', 'focusin'].forEach(function (n) { dlg.addEventListener(n, arm); });
+        arm();
+    }
     function bind(t) {
         t.a.addEventListener('click', function (ev) {
             ev.preventDefault();
+            var list = dlList(t.app);
+            if (list.length && !t.picked) { chooseBuild(t, list); return; }
+            t.picked = false;
             if (!t.url) { showToast('Ứng dụng này chưa có liên kết tải'); return; }
             var d = document.createElement('a'); d.href = t.url; d.download = t.file || '';
             document.body.append(d); d.click(); d.remove();
@@ -671,7 +713,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
                     .then(function (d) {
                         var e = entryFor(d, app);
                         if (!e) return;   /* file có "apps" nhưng không có mục cho app này: giữ nguyên bản ghi tay */
-                        var info = { src: src, version: pickVersion(e), notes: pickField(e, ['notes', 'note', 'changelog', 'description']), apk: app.versionCheck.field ? String(e[app.versionCheck.field] || '') : pickBuildUrl(e) };
+                        var info = { entry: e, src: src, version: pickVersion(e), notes: pickField(e, ['notes', 'note', 'changelog', 'description']), apk: app.versionCheck.field ? String(e[app.versionCheck.field] || '') : pickBuildUrl(e) };
                         verCache[vk] = info;
                         if (tk !== token) return;
                         (byKey[key] || []).forEach(function (t) { if (t.app === app) applyVer(t, info); });
@@ -722,7 +764,7 @@ dialog::backdrop { background: #0009; -webkit-backdrop-filter: blur(6px); backdr
         cfg.categories.forEach(function (cat, i) {
             if (cat.enabled === false) return;
             var apps = (cat.apps || []).filter(function (a) {
-                return a.enabled !== false && (a.url || jsonUrlOf(a));
+                return a.enabled !== false && (a.url || jsonUrlOf(a) || dlList(a).length);
             });
             if (!apps.length) return;
             var grid = section('cat-' + (cat.id || i), cat.name || '', cat.icon, cat.logos);
